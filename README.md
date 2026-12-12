@@ -8,6 +8,10 @@
 
 This repository accompanies *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano* by Fengyuan Dong and Zexing Liu.
 
+## Reproduce development AP
+
+The [study guide](docs/study.md) covers VisDrone conversion, two calibration transforms, Taylor gradients, pruning and ONNX evaluation. The original checkpoint and data are external. On 801 development images, direct 4% scale-max reached 5.751% Small AP versus 5.573% for global and 5.814% for the baseline.
+
 ## Build a pruned model
 
 With Python 3.11 and the [optional pruning environment](docs/pruning.md), try the ten-class model with random weights. The same command accepts the original study checkpoint via `--weights path/to/best.pt` in place of `--demo`. Weights are excluded from Git.
@@ -26,7 +30,7 @@ python replay.py
 python -m unittest -v
 ```
 
-The replay starts with saved sensitivity scores. It checks **18 ordered selections** at 1%, 2% and 4%, plus **36 parameter counts** across six caps. It also checks two conclusions against summary tables. Training, gradient computation, AP evaluation and device timing remain outside this release.
+The replay starts with saved sensitivity scores. It checks **18 ordered selections** at 1%, 2% and 4%, plus **36 parameter counts** across six caps. It also checks two conclusions against summary tables. The lightweight replay skips model execution. Jetson timing remains outside this release.
 
 ![Selection from 60 groups and the one-group exchange on layer 7](assets/workflow.svg)
 

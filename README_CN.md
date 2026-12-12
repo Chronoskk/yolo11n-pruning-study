@@ -8,6 +8,10 @@
 
 本仓库配套论文 *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano*，作者为 Fengyuan Dong 和 Zexing Liu。
 
+## 复现开发集精度
+
+按[分步教程](docs/study.md)从原始 VisDrone 数据生成清单、重算 Taylor 梯度、剪枝并评估 ONNX。数据和原实验权重需另备。801 张开发图上，4% 直接缩放校准的最大秩方案 Small AP 为 5.751%，全局方案为 5.573%，未剪枝基线为 5.814%。
+
 ## 生成剪枝模型
 
 在 Python 3.11 下安装[剪枝依赖](docs/pruning.md)后，可用随机权重演示结构化剪枝。持有原实验权重时，将 `--demo` 换成 `--weights path/to/best.pt`。仓库不包含模型权重。
@@ -26,7 +30,7 @@ python replay.py
 python -m unittest -v
 ```
 
-程序从已保存的敏感度分数开始，核对 1%、2%、4% 三档预算的 **18 条选组顺序**，以及六档预算对应的 **36 个参数量**，并根据汇总表检查两项结论。当前版本不包含训练、梯度计算、AP 重测或设备测速。
+程序从已保存的敏感度分数开始，核对 1%、2%、4% 三档预算的 **18 条选组顺序**，以及六档预算对应的 **36 个参数量**，并根据汇总表检查两项结论。轻量复算无需执行模型。板端复测尚未包含在本版本中。
 
 ![从 60 个候选组到第 7 层的选组差异](assets/workflow.svg)
 

@@ -1,0 +1,4 @@
+-r requirements-prune.txt
+onnx==1.17.0
+onnxruntime==1.20.1
+pycocotools==2.0.10

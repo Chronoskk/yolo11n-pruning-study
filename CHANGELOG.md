@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.4.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.3.0...v0.4.0)
+
+- Rebuilt train/dev and both calibration draws from raw VisDrone annotations.
+- Recomputed both primary Taylor score panels and matched 36 ordered selections.
+- Reproduced baseline and direct 4% global and scale-max development AP in ONNX Runtime.
+- Added an optional baseline training entry point. Full retraining was not performed.
+
 ## [v0.3.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.2.0...v0.3.0)
 
 - Added optional CPU structural pruning with frozen rankings and a random-weight demo.
