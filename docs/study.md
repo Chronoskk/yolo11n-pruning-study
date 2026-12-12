@@ -17,6 +17,17 @@ The converter keeps scored classes 1–10, clips boxes and rounds normalized YOL
 
 按文件名前缀划分训练集和开发集，分别为 5,670 和 801 张。两批各 256 张校准图只来自训练集。仅使用第一批重算分数。548 张官方验证图只核对文件名，不参与开发集评估。
 
+Expected counts after preparation are 5,670 train, 801 dev, 548 official and 256 in each calibration draw. A mismatch stops processing. Check the directory layout before trying a new output filename.
+
+```text
+RAW/
+  VisDrone2019-DET-train/
+    images/
+    annotations/
+  VisDrone2019-DET-val/
+    images/
+```
+
 ## 2. Score and prune / 评分与剪枝
 
 Use CUDA-enabled PyTorch for the recorded scoring path. CPU scoring is available via `--device cpu` but numerical results may differ. The study path checks the original weight digest. A new training run cannot substitute for that checkpoint.

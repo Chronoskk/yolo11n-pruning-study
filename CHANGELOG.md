@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Clarified offline checks, required inputs, historical results and board validation status.
+- Added a verification record, contribution guidance and a smoke-test checklist.
+
 ## [v0.5.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.4.0...v0.5.0)
 
 - Exported nine distinct ONNX models and checked desktop inference.

@@ -12,6 +12,17 @@ runs/
 *.log
 outputs/
 .runtime/
-*.engine.cache
 *.cache
 *.stats
+
+# Local benchmark and training artifacts
+trial-v05*/
+run-v05*/
+report-v05*/
+jetson-v05*/
+*.pth
+*.safetensors
+*.onnx.data
+*.pem
+*.key
+.vscode/

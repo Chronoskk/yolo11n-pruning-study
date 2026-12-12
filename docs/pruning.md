@@ -47,6 +47,6 @@ Each group spans eight original channels. The script slices the producer convolu
 
 - The CPU test uses one seeded random 640 × 640 input. Predictions must be finite with shape (1, 14, 8400) and agree with a masked baseline within rtol 0.0001 and atol 0.02. The saved model must reload with identical predictions and state fingerprint.
 - For study weights at 1%, 2% and 4%, [states.json](../data/states.json) contains 18 entries derived from 13 archived joint.pt files in experiments 47, 73 and 82. Equivalent selections share a fingerprint. SHA-256 covers sorted tensor names, NumPy dtypes, shapes and contiguous CPU bytes. It excludes checkpoint metadata.
-- For 3%, 5% and 6%, archived tensor checks are unavailable. A false archive flag is expected there and in demo mode. No new gradients, AP scores, ONNX exports or hardware measurements are produced.
+- For 3%, 5% and 6%, archived tensor checks are unavailable. A false archive flag is expected there and in demo mode. The pruning command stops at the checkpoint. See the [study guide](study.md) for scoring and ONNX evaluation.
 
 逐边一次性切片，保留原始索引。程序检查参数量、与通道置零基线的预测差异、保存重载前后的预测和张量指纹。原权重下，1%、2%、4% 还会比对历史模型。其余三档没有历史张量校验。该流程不重新评分、训练或测量 AP。

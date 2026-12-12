@@ -13,7 +13,18 @@
 | [official.csv](../data/official.csv) | Paper Table VI | Official validation Overall AP (%) |
 | [timing.csv](../data/timing.csv) | Paper Table VIII | Five-build TensorRT summaries |
 
-The first two files include per-group parameter costs from the step 42 joint budget audit. The repository contains extracts. Original experiment directories are not required. The replay compares all 36 retained counts with Table III. At 3%, 5% and 6% it does not verify group identities against archived plans.
+The following files support additional checks introduced after the first replay.
+
+| File | Contents | Limit |
+|---|---|---|
+| [states.json](../data/states.json) | Tensor fingerprints for 18 plans | Requires the original checkpoint to rebuild the models |
+| [splits.json](../data/splits.json) | Digests of ordered filename lists, image dimensions and normalized labels | Image pixels are outside the digest |
+| [dev_reference.json](../data/dev_reference.json) | Prediction counts and AP in percent for three models | Development split only |
+| [pilot_timing.csv](../data/pilot_timing.csv) | GPU P50 and P95 in ms for 18 archived runs | Separate three-cycle pilot |
+
+新增文件只保存张量指纹、清单校验值、三份开发集指标和三轮历史计时。详见[验证范围](validation.md)。
+
+The first two score files include per-group parameter costs from the step 42 joint budget audit. The repository contains extracts. Original experiment directories are not required. The replay compares all 36 retained counts with Table III. At 3%, 5% and 6% it does not verify group identities against archived plans.
 
 前三份文件支持选组复算。后三份为论文汇总表，不能据此重算逐图 AP、逐轮耗时或置信区间。3%、5%、6% 仅核对参数量。图表按数值重新绘制，未从论文图片中提取散点。
 

@@ -1,36 +1,35 @@
 # VisDrone 上的 YOLO11n 通道组剪枝
 
-[English](README.md) · [数据来源](docs/evidence.md) · [版本记录](CHANGELOG.md)
+[English](README.md) · [数据来源](docs/evidence.md) · [版本记录](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md)
 
 ![Python 3.12，仅依赖标准库](assets/runtime.svg) [![自动测试](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
 
-**按目标尺寸给通道组排序，能提高小目标检测精度吗？** 在一组固定校准图像上，替换一个通道组就能提高 Small AP。但在十次随机抽样中，两种校准方式都没有显示稳定增益。
+**按目标尺寸给通道组排序，能提高小目标检测精度吗？** 在固定校准集上，直接缩放、4% 预算下替换一个通道组，Small AP 比全局排序高 0.178 个百分点，仍低于未剪枝基线。但在十次随机抽样中，两种校准方式都没有显示稳定增益。
 
 本仓库配套论文 *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano*，作者为 Fengyuan Dong 和 Zexing Liu。
 
-## 复现开发集精度
+## 从这里开始
 
-按[分步教程](docs/study.md)从原始 VisDrone 数据生成清单、重算 Taylor 梯度、剪枝并评估 ONNX。数据和原实验权重需另备。801 张开发图上，4% 直接缩放校准的最大秩方案 Small AP 为 5.751%，全局方案为 5.573%，未剪枝基线为 5.814%。
-
-## 生成剪枝模型
-
-在 Python 3.11 下安装[剪枝依赖](docs/pruning.md)后，可用随机权重演示结构化剪枝。持有原实验权重时，将 `--demo` 换成 `--weights path/to/best.pt`。仓库不包含模型权重。
-
-```sh
-python -m pip install -r requirements-prune.txt
-python prune.py --demo --output outputs/demo.pt
-```
-
-## 离线复算通道选择
-
-在仓库根目录用 Python 3.12 运行以下命令。无需 GPU、数据集、模型权重或第三方依赖。
+在仓库根目录用 Python 3.12 运行。以下命令只需标准库，无需下载权重或数据。
 
 ```sh
 python replay.py
+python -m jetson.pilot
 python -m unittest -v
 ```
 
-程序从已保存的敏感度分数开始，核对 1%、2%、4% 三档预算的 **18 条选组顺序**，以及六档预算对应的 **36 个参数量**，并根据汇总表检查两项结论。轻量复算无需执行模型。按[Jetson 测速指南](docs/jetson.md)可复算三轮历史记录或准备五轮新实验。新版脚本仍待实板验证。
+第一条命令核对 1%、2%、4% 预算下的 **18 条选组顺序**，以及六档预算下的 **36 个参数量**。第二条复算 18 条历史计时记录，只涉及两个模型、三轮构建。最后一条运行测试，缺少可选依赖时会跳过相应测试。
+
+| 想做什么 | 还需要什么 | 从哪里开始 |
+|---|---|---|
+| 用随机模型试剪枝 | Python 3.11、剪枝依赖 | [演示教程](docs/pruning.md) |
+| 复建论文剪枝模型 | 原实验十类基线权重 | [模型校验](docs/pruning.md) |
+| 重算 Taylor 分数和开发集精度 | 原权重、VisDrone 数据、实验环境 | [分步教程](docs/study.md) |
+| 新测 GPU 计算耗时 | 原权重生成的部署包、Jetson Orin Nano | [板端指南](docs/jetson.md) |
+
+**复现范围**　仓库未附带原权重或数据集。新训练的权重可以单独评估，不能直接用于固定权重的评分和剪枝流程。GitHub Actions 只检查轻量流程。新版测速脚本待实板验证。[查看验证记录与限制](docs/validation.md)
+
+## 一个通道组的差别
 
 ![从 60 个候选组到第 7 层的选组差异](assets/workflow.svg)
 
@@ -51,7 +50,7 @@ python -m unittest -v
 
 在该预算下，同一校准方式中的平均秩与最大秩选择了相同的通道集合。在 548 张官方验证图像上，四个不同的剪枝模型均低于 **16.127%** 的未剪枝基线。直接缩放下，按[未舍入的原始评分](docs/evidence.md#precision)计算，最大秩比全局排序高 0.276 个百分点。
 
-### 4% 预算下的十次随机校准
+### 论文报告的十次随机校准（4% 预算）
 
 各方法在每次抽样中共享同一批 256 张训练图像。下表为最大秩减去全局排序的 Small AP 差值，单位为百分点。两个 95% 置信区间均包含零。
 
@@ -66,6 +65,6 @@ python -m unittest -v
 
 D、L 分别表示直接缩放和等比例补边，数字为预算百分比，G、M、X 分别表示全局、平均秩和最大秩。斜杠连接选组相同的方案。
 
-D1 X 的平均耗时降幅最大，为 0.567%，但只有一轮达到 1% 的降幅。**八个候选都没有连续五轮达标。** 这里仅统计 TensorRT GPU 计算耗时，不含端到端处理时间。引擎精度仅在第一次构建时评估。
+论文表 VIII 中，D1 X 的平均耗时降幅最大，为 0.567%，但只有一轮达到 1% 的降幅。**八个候选都没有连续五轮达标。** 这里仅统计 TensorRT GPU 计算耗时，未测量完整的端到端延迟。引擎精度仅在第一次构建时评估。
 
 运行 `python figures.py` 可重新生成三张图。[数据说明](docs/evidence.md)记录了选组规则、各项指标的定义和复现范围。

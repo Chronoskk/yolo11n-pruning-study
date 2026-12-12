@@ -1,36 +1,35 @@
 # YOLO11n pruning on VisDrone
 
-[中文](README_CN.md) · [Data sources](docs/evidence.md) · [Changelog](CHANGELOG.md)
+[中文](README_CN.md) · [Data sources](docs/evidence.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ![Python 3.12, standard library only](assets/runtime.svg) [![Check selection](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
 
-**Does ranking channels by object size help small-object detection?** On one fixed calibration subset, swapping a single group improved Small AP. Across ten random draws, neither calibration transform showed a consistent gain.
+**Does ranking channels by object size help small-object detection?** At the 4% cap with direct resize on a fixed subset, swapping one group raised Small AP by 0.178 points over global ranking. Both models trailed the unpruned baseline. Across ten random draws, neither calibration transform showed a consistent gain.
 
 This repository accompanies *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano* by Fengyuan Dong and Zexing Liu.
 
-## Reproduce development AP
+## Start here
 
-The [study guide](docs/study.md) covers VisDrone conversion, two calibration transforms, Taylor gradients, pruning and ONNX evaluation. The original checkpoint and data are external. On 801 development images, direct 4% scale-max reached 5.751% Small AP versus 5.573% for global and 5.814% for the baseline.
-
-## Build a pruned model
-
-With Python 3.11 and the [optional pruning environment](docs/pruning.md), try the ten-class model with random weights. The same command accepts the original study checkpoint via `--weights path/to/best.pt` in place of `--demo`. Weights are excluded from Git.
-
-```sh
-python -m pip install -r requirements-prune.txt
-python prune.py --demo --output outputs/demo.pt
-```
-
-## Replay the selection offline
-
-Run these commands from the repository root with Python 3.12. No GPU, dataset, weights or third-party packages are needed.
+Run from the repository root with Python 3.12. These commands work offline with the standard library alone.
 
 ```sh
 python replay.py
+python -m jetson.pilot
 python -m unittest -v
 ```
 
-The replay starts with saved sensitivity scores. It checks **18 ordered selections** at 1%, 2% and 4%, plus **36 parameter counts** across six caps. It also checks two conclusions against summary tables. The lightweight replay skips model execution. See the [Jetson guide](docs/jetson.md) to replay a three-cycle pilot or prepare a new five-cycle benchmark. The new board runner awaits hardware validation.
+The first command checks **18 ordered selections** at 1%, 2% and 4% and **36 parameter counts** across six caps. The second summarizes 18 archived timings from a two-model, three-cycle pilot. Tests requiring optional dependencies are skipped when those packages are absent.
+
+| Goal | Additional inputs | Guide |
+|---|---|---|
+| Try pruning with random weights | Python 3.11 and pruning dependencies | [Demo](docs/pruning.md) |
+| Rebuild a study model | Original ten-class baseline checkpoint | [Model checks](docs/pruning.md) |
+| Recompute Taylor scores and development AP | Original checkpoint, VisDrone and study environment | [Study](docs/study.md) |
+| Measure GPU compute time | Bundle made with the original checkpoint and a Jetson Orin Nano | [Jetson](docs/jetson.md) |
+
+**Scope** · Weights and images are external. Newly trained models can be evaluated separately. The fixed scoring and pruning paths require the original checkpoint. GitHub Actions runs lightweight checks only. The new timing runner awaits board validation. [Validation record and limits](docs/validation.md)
+
+## A one-group exchange
 
 ![Selection from 60 groups and the one-group exchange on layer 7](assets/workflow.svg)
 
@@ -51,7 +50,7 @@ Each series uses the same coverage-first seed-42 subset. At 4%, scale-max minus 
 
 At 4%, mean-rank and scale-max select the same set within each transform. On 548 official validation images, all four distinct models trail the **16.127%** baseline. The direct comparison gives +0.276 points using [unrounded scores](docs/evidence.md#precision).
 
-### Ten independent calibration draws at 4%
+### Ten random calibration draws reported in the paper (4%)
 
 Each draw paired the methods on the same 256 training images. The mean Small AP differences below are scale-max minus global in percentage points. Both 95% intervals include zero.
 
@@ -66,6 +65,6 @@ Each draw paired the methods on the same 256 training images. The mean Small AP 
 
 D and L identify direct and letterbox calibration. The number is the cap in percent. G, M and X denote global, mean-rank and scale-max. A slash joins equivalent selections.
 
-D1 X had the largest mean reduction (0.567%), yet reached the 1% threshold in only one cycle. **None of eight candidates passed all five cycles.** The metric covers TensorRT GPU compute time only. Engine AP was evaluated on the first build.
+In Table VIII, D1 X had the largest mean reduction (0.567%), yet reached the 1% threshold in only one cycle. **None of eight candidates passed all five cycles.** The metric covers TensorRT GPU compute time only. Engine AP was evaluated on the first build.
 
 Run `python figures.py` to rebuild the three charts. See the [evidence guide](docs/evidence.md) for selection rules, timing definitions and limits.

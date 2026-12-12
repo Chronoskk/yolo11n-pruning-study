@@ -1,6 +1,6 @@
 # Jetson Orin Nano · GPU compute time / 板端测速
 
-[English](../README.md) · [中文](../README_CN.md) · [Published summaries](../data/timing.csv)
+[English](../README.md) · [中文](../README_CN.md) · [Paper summaries](../data/timing.csv)
 
 ## 1. Desktop / 电脑端
 
@@ -11,7 +11,7 @@ python -m jetson.pilot
 python -m jetson.package --weights BEST.pt --output outputs/jetson-v05
 ```
 
-The pilot covers baseline and D1 M over three cycles (experiments 80–81). Negative change means faster. Only one of the three pilot cycles reached −1%. This cannot verify Table VIII. The published five-cycle table remains a separate summary.
+The pilot covers baseline and D1 M over three cycles (experiments 80–81). Negative change means faster. Only one of the three pilot cycles reached −1%. This cannot verify Table VIII. The five-cycle paper table remains a separate summary.
 
 第一条命令仅复算旧实验的三轮数据。第二条命令打包九份静态 640×640、batch 1、FP32、opset 17 的 ONNX。每份先通过模型检查，再以一个固定随机输入对比 PyTorch 输出。导出文件含模型权重，请保留在本机和自己的板卡上。
 
@@ -37,6 +37,18 @@ Copy the bundle contents into a writable directory on your own Jetson Orin Nano.
 python3 run.py
 python3 run.py --smoke --output ../trial-v05
 ```
+
+### Smoke checkpoint / 试跑验收
+
+The first command verifies file digests and the schedule only. The second should create `../trial-v05/smoke.json`. Before a full run, inspect the following.
+
+- Confirm that the trial contains a nonempty `cycle1/base.engine` and a completed TensorRT log. Check that 0 < P50 ≤ P95 in milliseconds.
+- Confirm that `samples` is positive and inspect `gpu_mhz`, `gpu_c` and `vdd_in_mw`. Inspect the raw .stats file if any value is missing or implausible.
+- A smoke run intentionally has no `complete.json`. Do not pass it to the full analyzer. If a check fails, preserve the directory and retry in a new one.
+
+仅校验包时不会检查设备环境。基线试跑成功后先看 smoke.json，确认 P50、P95、采样数、频率、温度和功率。若设备版本、功耗模式或采样格式不匹配，保留报错与原日志，先不要启动正式任务。
+
+### Full run / 正式运行
 
 Only start the full run when the board can be dedicated to the experiment. Budget roughly five hours based on the earlier pilot. Allow several GB of free storage for engines, timing caches and logs. Actual time and size vary. Each command requires a fresh result directory. A stopped run is incomplete.
 

@@ -37,3 +37,30 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(a - b, {"7.32"})
         self.assertEqual(b - a, {"7.136"})
         self.assertEqual(len(a & b), 8)
+
+    def test_bilingual_quick_start(self):
+        def commands(page):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            return re.search(r"```sh\n(.*?)\n```", text, re.S).group(1).splitlines()
+        expected = ["python replay.py", "python -m jetson.pilot", "python -m unittest -v"]
+        for name in ("README.md", "README_CN.md"):
+            self.assertEqual(commands(name), expected)
+
+    def test_reported_results(self):
+        # Keep both language editions aligned with the archived paper summaries.
+        budget = next(r for r in read("budget") if r["cap_pct"] == "4")
+        official = {r["model"]: r["ap_pct"] for r in read("official")}
+        timing = read("timing")[1:]
+        fastest = min(timing, key=lambda r: float(r["delta_pct"]))
+        self.assertEqual(fastest["model"], "D1 X")
+        self.assertEqual(fastest["hits"], "1/5")
+        for page in ("README.md", "README_CN.md"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            rows = [line.split("|")[2:5] for line in text.splitlines() if "AP (%) |" in line]
+            expected = [[budget[f"{mode}_{rule}"] for rule in "GMX"] for mode in "DL"]
+            for mode in ("Direct", "Letterbox"):
+                shared = official[mode+" mean / scale-max"]
+                expected.append([official[mode+" global"], shared, shared])
+            self.assertEqual([[cell.strip() for cell in row] for row in rows], expected)
+            self.assertIn(official["Baseline"]+"%", text)
+            self.assertIn(fastest["delta_pct"].lstrip("-")+"%", text)
