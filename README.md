@@ -1,37 +1,58 @@
 # YOLO11n pruning on VisDrone
 
-**Which channel groups change when object scale enters the ranking?**
+[中文](README_CN.md) · [Data sources](docs/evidence.md) · [Changelog](CHANGELOG.md)
 
-This repository accompanies *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano*. It replays channel selection from saved calibration scores. Training, AP evaluation and device benchmarking are outside this release.
+![Python 3.12, standard library only](assets/runtime.svg) [![Check selection](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
 
-## Run offline
+**Does ranking channels by object size help small-object detection?** On one fixed calibration subset, swapping a single group improved Small AP. Across ten random draws, neither calibration transform showed a consistent gain.
 
-With Python 3.12 and no third-party packages, run the following from this directory.
+This repository accompanies *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano* by Fengyuan Dong and Zexing Liu.
+
+## Replay the selection offline
+
+Run these commands from the repository root with Python 3.12. No GPU, dataset, weights or third-party packages are needed.
 
 ```sh
 python replay.py
+python -m unittest -v
 ```
 
-The script checks 18 ordered selections against archived plans at 1%, 2% and 4%. It also checks parameter counts for all 36 combinations of two calibration transforms, three rules and six caps. Output tokens such as `7.32` identify layer 7 and starting channel 32, using zero-based offsets.
+The replay starts with saved sensitivity scores. It checks **18 ordered selections** at 1%, 2% and 4%, plus **36 parameter counts** across six caps. It also checks two conclusions against summary tables. Training, gradient computation, AP evaluation and device timing remain outside this release.
 
-## A one-group exchange
+![Selection from 60 groups and the one-group exchange on layer 7](assets/workflow.svg)
 
-At the 4% cap with direct resizing, global ranking removes channels 32–39 where both scale-based rules remove 136–143 instead. Eight other groups are shared. All three models retain 2,490,270 of 2,591,790 parameters.
+In the output, `7.32` means layer 7, starting at zero-based channel 32. With direct resize and a 4% cap, global removes channels **32–39**. Mean-rank and scale-max remove **136–143** instead. The other eight groups match. All three retain 2,490,270 of 2,591,790 parameters.
 
-| Seed 42, 4% cap | Global | Mean-rank | Scale-max |
+## How sensitive is the result to the budget?
+
+![Development Small AP across six parameter caps for direct and letterbox calibration](assets/budget.svg)
+
+Each series uses the same coverage-first seed-42 subset. At 4%, scale-max minus global is **+0.178 percentage points** for direct resize and **−0.007** for letterbox. The transforms apply to calibration. The 801 development images also served for checkpoint selection.
+
+| 4% cap | Global | Mean-rank | Scale-max |
 |---|---:|---:|---:|
-| Direct, development Small AP (%) | 5.573 | 5.751 | 5.751 |
-| Letterbox, development Small AP (%) | 5.686 | 5.679 | 5.679 |
-| Direct, official Overall AP (%) | 15.545 | 15.820 | 15.820 |
-| Letterbox, official Overall AP (%) | 15.801 | 15.804 | 15.804 |
+| Direct · development Small AP (%) | 5.573 | 5.751 | 5.751 |
+| Letterbox · development Small AP (%) | 5.686 | 5.679 | 5.679 |
+| Direct · official Overall AP (%) | 15.545 | 15.820 | 15.820 |
+| Letterbox · official Overall AP (%) | 15.801 | 15.804 | 15.804 |
 
-At this cap, mean-rank and scale-max select the same set within each transform. All four unique pruned models fall below the official baseline of 16.127%. Development uses 801 images and official validation uses 548.
+At 4%, mean-rank and scale-max select the same set within each transform. On 548 official validation images, all four distinct models trail the **16.127%** baseline. The direct comparison gives +0.276 points using [unrounded scores](docs/evidence.md#precision).
 
-This coverage-first calibration subset is separate from ten random draws. Across those draws the reported mean Small AP differences (scale-max minus global) were +0.0021 percentage points for direct resizing and +0.0099 for letterboxing. Both 95% intervals included zero. On Jetson Orin Nano, none of eight candidates reduced median TensorRT GPU compute time by at least 1% in all five build cycles.
+### Ten independent calibration draws at 4%
 
-## Evidence and limits
+Each draw paired the methods on the same 256 training images. The mean Small AP differences below are scale-max minus global in percentage points. Both 95% intervals include zero.
 
-- [Direct](data/direct.csv) and [letterbox](data/letterbox.csv) contain seed-42 sensitivities and per-group parameter costs. Each row represents eight channels. Global uses the full loss score. Mean and max aggregate average-tie ranks across three object sizes.
-- Groups are ordered by ascending score, layer and offset. Skip groups exceeding the 50% per-edge limit. Stop at the first eligible group exceeding the remaining budget. [Archived selections](data/expected.csv) preserve removal order.
-- [Table IV](data/budget.csv) reports development Small AP in percent. D and L denote direct and letterbox calibration. G, M and X denote global, mean-rank and scale-max.
-- [Table VI](data/official.csv) and [Table VIII](data/timing.csv) contain rounded paper summaries. Hits count successful build cycles. W and B denote within-build and between-build variation. The script checks summary outcomes only. It does not reconstruct predictions, random draws or individual timings.
+| Transform | Mean | 95% t interval |
+|---|---:|---:|
+| Direct | +0.0021 | [−0.0375, +0.0417] |
+| Letterbox | +0.0099 | [−0.0181, +0.0379] |
+
+## Did pruning reliably reduce GPU time?
+
+![Eight candidates, mean paired GPU time change and hits across five cycles](assets/timing.svg)
+
+D and L identify direct and letterbox calibration. The number is the cap in percent. G, M and X denote global, mean-rank and scale-max. A slash joins equivalent selections.
+
+D1 X had the largest mean reduction (0.567%), yet reached the 1% threshold in only one cycle. **None of eight candidates passed all five cycles.** The metric covers TensorRT GPU compute time only. Engine AP was evaluated on the first build.
+
+Run `python figures.py` to rebuild the three charts. See the [evidence guide](docs/evidence.md) for selection rules, timing definitions and limits.

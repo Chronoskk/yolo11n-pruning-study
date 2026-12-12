@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="434" viewBox="0 0 960 434" role="img">
+<title>Jetson Orin Nano   /   TensorRT GPU compute time</title>
+<rect width="100%" height="100%" fill="#f8fafc" rx="14"/>
+<text x="32" y="39" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#102c43">Jetson Orin Nano   /   TensorRT GPU compute time</text>
+<text x="32" y="72" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#456178">Mean paired P50 change across five builds. Negative values indicate faster inference.</text>
+<text x="32" y="112" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" fill="#102c43">Candidate</text>
+<text x="818" y="112" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#102c43">Change</text>
+<text x="924" y="112" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#102c43">Hits</text>
+<text x="210" y="112" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#bf5216">-1%</text>
+<path d="M210 125 L210 380" stroke="#bf5216" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="350.0" y="112" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">-0.5%</text>
+<path d="M350.0 125 L350.0 380" stroke="#dce6ee" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="490" y="112" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">0%</text>
+<path d="M490 125 L490 380" stroke="#456178" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="630.0" y="112" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">0.5%</text>
+<path d="M630.0 125 L630.0 380" stroke="#dce6ee" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="32" y="145" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">D1 G</text>
+<path d="M490 140 L668.08 140" stroke="#2c58be" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="668.08" cy="140" r="7" fill="#2c58be"/>
+<text x="818" y="145" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#2c58be">+0.636%</text>
+<text x="924" y="145" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#102c43">1/5</text>
+<text x="32" y="178" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">D1 M/L1 G</text>
+<path d="M490 173 L476.56 173" stroke="#00796d" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="476.56" cy="173" r="7" fill="#00796d"/>
+<text x="818" y="178" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#00796d">-0.048%</text>
+<text x="924" y="178" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#102c43">1/5</text>
+<text x="32" y="211" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">D1 X</text>
+<path d="M490 206 L331.24 206" stroke="#00796d" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="331.24" cy="206" r="7" fill="#00796d"/>
+<text x="818" y="211" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#00796d">-0.567%</text>
+<text x="924" y="211" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#102c43">1/5</text>
+<text x="32" y="244" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">L1 M/X</text>
+<path d="M490 239 L551.6 239" stroke="#2c58be" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="551.6" cy="239" r="7" fill="#2c58be"/>
+<text x="818" y="244" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#2c58be">+0.220%</text>
+<text x="924" y="244" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#102c43">0/5</text>
+<text x="32" y="277" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">D4 G</text>
+<path d="M490 272 L594.72 272" stroke="#2c58be" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="594.72" cy="272" r="7" fill="#2c58be"/>
+<text x="818" y="277" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#2c58be">+0.374%</text>
+<text x="924" y="277" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#102c43">0/5</text>
+<text x="32" y="310" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">D4 M/X</text>
+<path d="M490 305 L620.48 305" stroke="#2c58be" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="620.48" cy="305" r="7" fill="#2c58be"/>
+<text x="818" y="310" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#2c58be">+0.466%</text>
+<text x="924" y="310" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#102c43">0/5</text>
+<text x="32" y="343" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">L4 G</text>
+<path d="M490 338 L441.28 338" stroke="#00796d" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="441.28" cy="338" r="7" fill="#00796d"/>
+<text x="818" y="343" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#00796d">-0.174%</text>
+<text x="924" y="343" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#102c43">2/5</text>
+<text x="32" y="376" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">L4 M/X</text>
+<path d="M490 371 L506.8 371" stroke="#2c58be" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="506.8" cy="371" r="7" fill="#2c58be"/>
+<text x="818" y="376" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" fill="#2c58be">+0.060%</text>
+<text x="924" y="376" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill="#102c43">1/5</text>
+<text x="32" y="412" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#456178">Each hit requires at least 1% lower P50 than the baseline in the same cycle.</text>
+</svg>

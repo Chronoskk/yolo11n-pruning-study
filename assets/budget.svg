@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="406" viewBox="0 0 960 406" role="img">
+<title>Small AP on 801 development images</title>
+<rect width="100%" height="100%" fill="#f8fafc" rx="14"/>
+<text x="32" y="39" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#102c43">Small AP on 801 development images</text>
+<circle cx="42" cy="72" r="7" fill="#2c58be"/>
+<text x="56" y="78" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">Global</text>
+<rect x="187" y="67" width="10" height="10" fill="#bf5216"/>
+<text x="206" y="78" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">Mean-rank</text>
+<path d="M342 68 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<text x="356" y="78" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">Scale-max</text>
+<path d="M530 72 L570 72" stroke="#456178" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="582" y="78" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#102c43">Unpruned ONNX baseline (5.814%)</text>
+<text x="81" y="117" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#102c43">Direct resize</text>
+<path d="M81 320.2 L441 320.2" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="69" y="325.2" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#456178">5.2%</text>
+<path d="M81 272.6 L441 272.6" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="69" y="277.6" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#456178">5.4%</text>
+<path d="M81 225.0 L441 225.0" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="69" y="230.0" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#456178">5.6%</text>
+<path d="M81 177.4 L441 177.4" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="69" y="182.4" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#456178">5.8%</text>
+<path d="M81 129.8 L441 129.8" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="69" y="134.8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#456178">6.0%</text>
+<path d="M81 174.07 L441 174.07" stroke="#456178" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="81" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">1%</text>
+<text x="153" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">2%</text>
+<text x="225" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">3%</text>
+<text x="297" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">4%</text>
+<text x="369" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">5%</text>
+<text x="441" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">6%</text>
+<path d="M81 165.5 L153 153.6" stroke="#2c58be" stroke-width="3" stroke-dasharray="none"/>
+<path d="M153 153.6 L225 165.5" stroke="#2c58be" stroke-width="3" stroke-dasharray="none"/>
+<path d="M225 165.5 L297 231.43" stroke="#2c58be" stroke-width="3" stroke-dasharray="none"/>
+<path d="M297 231.43 L369 261.89" stroke="#2c58be" stroke-width="3" stroke-dasharray="none"/>
+<path d="M369 261.89 L441 306.63" stroke="#2c58be" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="81" cy="165.5" r="7" fill="#2c58be"/>
+<circle cx="153" cy="153.6" r="7" fill="#2c58be"/>
+<circle cx="225" cy="165.5" r="7" fill="#2c58be"/>
+<circle cx="297" cy="231.43" r="7" fill="#2c58be"/>
+<circle cx="369" cy="261.89" r="7" fill="#2c58be"/>
+<circle cx="441" cy="306.63" r="7" fill="#2c58be"/>
+<path d="M81 151.22 L153 165.5" stroke="#bf5216" stroke-width="3" stroke-dasharray="9 4"/>
+<path d="M153 165.5 L225 168.83" stroke="#bf5216" stroke-width="3" stroke-dasharray="9 4"/>
+<path d="M225 168.83 L297 189.06" stroke="#bf5216" stroke-width="3" stroke-dasharray="9 4"/>
+<path d="M297 189.06 L369 263.08" stroke="#bf5216" stroke-width="3" stroke-dasharray="9 4"/>
+<path d="M369 263.08 L441 320.2" stroke="#bf5216" stroke-width="3" stroke-dasharray="9 4"/>
+<rect x="76" y="146.22" width="10" height="10" fill="#bf5216"/>
+<rect x="148" y="160.5" width="10" height="10" fill="#bf5216"/>
+<rect x="220" y="163.83" width="10" height="10" fill="#bf5216"/>
+<rect x="292" y="184.06" width="10" height="10" fill="#bf5216"/>
+<rect x="364" y="258.08" width="10" height="10" fill="#bf5216"/>
+<rect x="436" y="315.2" width="10" height="10" fill="#bf5216"/>
+<path d="M81 158.12 L153 153.6" stroke="#00796d" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M153 153.6 L225 168.83" stroke="#00796d" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M225 168.83 L297 189.06" stroke="#00796d" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M297 189.06 L369 220.0" stroke="#00796d" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M369 220.0 L441 247.13" stroke="#00796d" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M81 154.12 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<path d="M153 149.6 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<path d="M225 164.83 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<path d="M297 185.06 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<path d="M369 216.0 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<path d="M441 243.13 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<text x="543" y="117" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#102c43">Letterbox</text>
+<path d="M543 320.2 L903 320.2" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="531" y="325.2" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#456178">5.2%</text>
+<path d="M543 272.6 L903 272.6" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="531" y="277.6" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#456178">5.4%</text>
+<path d="M543 225.0 L903 225.0" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="531" y="230.0" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#456178">5.6%</text>
+<path d="M543 177.4 L903 177.4" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="531" y="182.4" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#456178">5.8%</text>
+<path d="M543 129.8 L903 129.8" stroke="#dce6ee" stroke-width="1" stroke-dasharray="none"/>
+<text x="531" y="134.8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="end" fill="#456178">6.0%</text>
+<path d="M543 174.07 L903 174.07" stroke="#456178" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="543" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">1%</text>
+<text x="615" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">2%</text>
+<text x="687" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">3%</text>
+<text x="759" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">4%</text>
+<text x="831" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">5%</text>
+<text x="903" y="361" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#456178">6%</text>
+<path d="M543 151.22 L615 149.55" stroke="#2c58be" stroke-width="3" stroke-dasharray="none"/>
+<path d="M615 149.55 L687 166.69" stroke="#2c58be" stroke-width="3" stroke-dasharray="none"/>
+<path d="M687 166.69 L759 204.53" stroke="#2c58be" stroke-width="3" stroke-dasharray="none"/>
+<path d="M759 204.53 L831 223.57" stroke="#2c58be" stroke-width="3" stroke-dasharray="none"/>
+<path d="M831 223.57 L903 324.96" stroke="#2c58be" stroke-width="3" stroke-dasharray="none"/>
+<circle cx="543" cy="151.22" r="7" fill="#2c58be"/>
+<circle cx="615" cy="149.55" r="7" fill="#2c58be"/>
+<circle cx="687" cy="166.69" r="7" fill="#2c58be"/>
+<circle cx="759" cy="204.53" r="7" fill="#2c58be"/>
+<circle cx="831" cy="223.57" r="7" fill="#2c58be"/>
+<circle cx="903" cy="324.96" r="7" fill="#2c58be"/>
+<path d="M543 161.93 L615 156.22" stroke="#bf5216" stroke-width="3" stroke-dasharray="9 4"/>
+<path d="M615 156.22 L687 178.35" stroke="#bf5216" stroke-width="3" stroke-dasharray="9 4"/>
+<path d="M687 178.35 L759 206.2" stroke="#bf5216" stroke-width="3" stroke-dasharray="9 4"/>
+<path d="M759 206.2 L831 223.57" stroke="#bf5216" stroke-width="3" stroke-dasharray="9 4"/>
+<path d="M831 223.57 L903 259.27" stroke="#bf5216" stroke-width="3" stroke-dasharray="9 4"/>
+<rect x="538" y="156.93" width="10" height="10" fill="#bf5216"/>
+<rect x="610" y="151.22" width="10" height="10" fill="#bf5216"/>
+<rect x="682" y="173.35" width="10" height="10" fill="#bf5216"/>
+<rect x="754" y="201.2" width="10" height="10" fill="#bf5216"/>
+<rect x="826" y="218.57" width="10" height="10" fill="#bf5216"/>
+<rect x="898" y="254.26999999999998" width="10" height="10" fill="#bf5216"/>
+<path d="M543 161.93 L615 156.22" stroke="#00796d" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M615 156.22 L687 178.35" stroke="#00796d" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M687 178.35 L759 206.2" stroke="#00796d" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M759 206.2 L831 223.57" stroke="#00796d" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M831 223.57 L903 265.46" stroke="#00796d" stroke-width="3" stroke-dasharray="3 3"/>
+<path d="M543 157.93 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<path d="M615 152.22 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<path d="M687 174.35 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<path d="M759 202.2 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<path d="M831 219.57 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<path d="M903 261.46 l4 4 -4 4 -4 -4 Z" fill="#00796d"/>
+<text x="480" y="392" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#456178">Nominal parameter removal cap</text>
+</svg>
