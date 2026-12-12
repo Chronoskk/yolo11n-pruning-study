@@ -8,6 +8,15 @@
 
 本仓库配套论文 *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano*，作者为 Fengyuan Dong 和 Zexing Liu。
 
+## 生成剪枝模型
+
+在 Python 3.11 下安装[剪枝依赖](docs/pruning.md)后，可用随机权重演示结构化剪枝。持有原实验权重时，将 `--demo` 换成 `--weights path/to/best.pt`。仓库不包含模型权重。
+
+```sh
+python -m pip install -r requirements-prune.txt
+python prune.py --demo --output outputs/demo.pt
+```
+
 ## 离线复算通道选择
 
 在仓库根目录用 Python 3.12 运行以下命令。无需 GPU、数据集、模型权重或第三方依赖。

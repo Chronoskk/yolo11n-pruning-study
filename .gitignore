@@ -10,3 +10,5 @@ runs/
 *.plan
 *.zip
 *.log
+outputs/
+.runtime/

@@ -8,6 +8,15 @@
 
 This repository accompanies *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano* by Fengyuan Dong and Zexing Liu.
 
+## Build a pruned model
+
+With Python 3.11 and the [optional pruning environment](docs/pruning.md), try the ten-class model with random weights. The same command accepts the original study checkpoint via `--weights path/to/best.pt` in place of `--demo`. Weights are excluded from Git.
+
+```sh
+python -m pip install -r requirements-prune.txt
+python prune.py --demo --output outputs/demo.pt
+```
+
 ## Replay the selection offline
 
 Run these commands from the repository root with Python 3.12. No GPU, dataset, weights or third-party packages are needed.

@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.3.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.2.0...v0.3.0)
+
+- Added optional CPU structural pruning with frozen rankings and a random-weight demo.
+- Verified all 36 study combinations against masked forward passes and checkpoint reloads.
+- Added tensor fingerprints for 18 plans at 1%, 2% and 4% from 13 archived checkpoints.
+- Added plan validation and an optional model integration test. No weights are distributed.
+
 ## [v0.2.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.1.0...v0.2.0)
 
 - Added Chinese and English guides, provenance notes and offline chart generation.
