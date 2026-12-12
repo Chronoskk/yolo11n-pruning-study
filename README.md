@@ -30,7 +30,7 @@ python replay.py
 python -m unittest -v
 ```
 
-The replay starts with saved sensitivity scores. It checks **18 ordered selections** at 1%, 2% and 4%, plus **36 parameter counts** across six caps. It also checks two conclusions against summary tables. The lightweight replay skips model execution. Jetson timing remains outside this release.
+The replay starts with saved sensitivity scores. It checks **18 ordered selections** at 1%, 2% and 4%, plus **36 parameter counts** across six caps. It also checks two conclusions against summary tables. The lightweight replay skips model execution. See the [Jetson guide](docs/jetson.md) to replay a three-cycle pilot or prepare a new five-cycle benchmark. The new board runner awaits hardware validation.
 
 ![Selection from 60 groups and the one-group exchange on layer 7](assets/workflow.svg)
 

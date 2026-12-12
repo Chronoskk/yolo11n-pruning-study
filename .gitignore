@@ -12,3 +12,6 @@ runs/
 *.log
 outputs/
 .runtime/
+*.engine.cache
+*.cache
+*.stats

@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.5.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.4.0...v0.5.0)
+
+- Exported nine distinct ONNX models and checked desktop inference.
+- Added a Jetson timing runner, a one-engine smoke mode and paired five-cycle reports.
+- Replayed 18 archived pilot measurements. New device measurements remain pending.
+
 ## [v0.4.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.3.0...v0.4.0)
 
 - Rebuilt train/dev and both calibration draws from raw VisDrone annotations.
