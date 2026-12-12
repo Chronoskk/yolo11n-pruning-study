@@ -1,0 +1,19 @@
+mode,cap,rule,groups
+direct,1,global,7.144 7.152
+letterbox,1,global,7.152 7.72
+direct,1,mean,7.152 7.72
+letterbox,1,mean,7.152 7.136
+direct,1,scale_max,7.72 7.200
+letterbox,1,scale_max,7.152 7.136
+direct,2,global,7.144 7.152 7.200 7.72
+letterbox,2,global,7.152 7.72 7.120 7.136
+direct,2,mean,7.152 7.72 7.200 7.120
+letterbox,2,mean,7.152 7.136 7.72 7.8
+direct,2,scale_max,7.72 7.200 7.144 7.152
+letterbox,2,scale_max,7.152 7.136 7.72 7.8
+direct,4,global,7.144 7.152 7.200 7.72 7.120 7.232 7.8 7.48 7.32
+letterbox,4,global,7.152 7.72 7.120 7.136 7.144 7.8 7.0 7.232 7.96
+direct,4,mean,7.152 7.72 7.200 7.120 7.144 7.8 7.136 7.232 7.48
+letterbox,4,mean,7.152 7.136 7.72 7.8 7.120 7.96 7.144 7.232 7.168
+direct,4,scale_max,7.72 7.200 7.144 7.152 7.120 7.8 7.136 7.48 7.232
+letterbox,4,scale_max,7.152 7.136 7.72 7.8 7.96 7.120 7.144 7.232 7.168

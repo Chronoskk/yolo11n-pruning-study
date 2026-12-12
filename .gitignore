@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.idea/
+.env*
+datasets/
+runs/
+*.pt
+*.onnx
+*.engine
+*.plan
+*.zip
+*.log

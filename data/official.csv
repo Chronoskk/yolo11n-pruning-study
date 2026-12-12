@@ -1,0 +1,6 @@
+model,ap_pct
+Baseline,16.127
+Direct global,15.545
+Direct mean / scale-max,15.820
+Letterbox global,15.801
+Letterbox mean / scale-max,15.804
