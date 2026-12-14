@@ -132,8 +132,38 @@ def timing():
     return c.svg()
 
 
+def rerun():
+    c = Chart("Jetson rerun   /   No candidate met the 1% target in all five cycles", 530)
+    c.text(32, 69, "Paired P50 change (%)   ·   Lower is faster   ·   Dark green marks a reduction of at least 1%", 16, DIM)
+    rows = read("jetson-rerun/summary")
+    cycles = {(r["model"], int(r["cycle"])): r for r in read("jetson-rerun/cycles")}
+    c.text(32, 109, "Candidate", bold=True)
+    for i, label in enumerate(["Cycle 1", "Cycle 2", "Cycle 3", "Cycle 4", "Cycle 5", "Mean", "Hits"]):
+        c.text(216+i*109, 109, label, 16, INK, "middle", True)
+    for j, row in enumerate(rows[1:]):
+        m, y = row["model"], 141+37*j
+        c.text(32, y+5, m.upper(), bold=True)
+        for i in range(5):
+            x = 216+i*109
+            r = cycles[m, i+1]
+            val = float(r["delta_pct"])
+            hit = r["hit"] == "True"
+            bg = GREEN if hit else ("#d7eee9" if val < 0 else "#f9e6d8")
+            c.parts.append(f'<rect x="{x-51}" y="{y-16}" width="102" height="32" rx="5" fill="{bg}"/>')
+            c.text(x, y+5, f"{val:+.2f}", 16, "white" if hit else INK, "middle", hit)
+        c.text(761, y+5, f"{float(row['delta_pct']):+.3f}", 16, INK, "middle", True)
+        c.text(870, y+5, row["hits"], 16, INK, "middle")
+    c.line(32, 429, 924, 429)
+    c.text(32, 458, "Base P50 (ms)", 15, DIM)
+    for i in range(5):
+        c.text(216+109*i, 458, f"{float(cycles['base', i+1]['p50_ms']):.3f}", 16, DIM, "middle", i == 1)
+    c.text(32, 500, "Cycle 2 had the slowest baseline and accounted for 7 of the 10 hits.", 17, INK, bold=True)
+    return c.svg()
+
+
 def figures():
-    return {"workflow.svg": workflow(), "budget.svg": budget(), "timing.svg": timing()}
+    return {"workflow.svg": workflow(), "budget.svg": budget(), "timing.svg": timing(),
+            "jetson-rerun.svg": rerun()}
 
 
 if __name__ == "__main__":

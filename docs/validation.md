@@ -12,11 +12,12 @@
 | Development AP | 801 images, CPU ONNX Runtime | Baseline, direct 4% global and direct 4% scale-max. All three prediction counts and twelve AP values matched the [reference](../data/dev_reference.json) within the [stated tolerance](study.md) |
 | Device preparation | Original checkpoint, desktop CPU | Nine exported models checked with one seeded input each. No device measurements |
 | Pilot | [18 timings](../data/pilot_timing.csv) | Six pairs of P50 and P95 matched the earlier three-cycle analysis |
-| New runner | Synthetic logs and simulated execution | Job order, paired statistics, telemetry parsing, rejection of incomplete results and changed files |
+| [Jetson rerun](jetson-rerun.md) | 198 windows, 45 model-cycle pairs | Recomputed all paired results and three correlations from the exported tables |
+| Runner tests | Synthetic logs and simulated execution | Job order, paired statistics, telemetry parsing, rejection of incomplete results and changed files |
 
 The model and dataset rows describe local checks performed during development. The [CI workflow](../.github/workflows/replay.yml) uses Python 3.12 and installs no model dependencies. It runs unittest discovery and the saved-score replay. A green check does not establish numerical parity on another GPU or certify the board runner.
 
-本地使用原始数据和权重验证了两种校准变换、36 种选组方案和三个模型的开发集精度。三轮试验来自旧日志。五轮新流程只做了模拟测试。GitHub Actions 使用标准库环境，缺少依赖的测试会跳过。
+本地使用原始数据和权重验证了两种校准变换、36 种选组方案和三个模型的开发集精度。三轮试验来自旧日志。新流程已完成五轮实板复测，下载的四份统计文件已独立复算。GitHub Actions 使用标准库环境，缺少依赖的测试会跳过。
 
 ## What remains open
 
@@ -25,7 +26,7 @@ The model and dataset rows describe local checks performed during development. T
 | Can I recreate the original checkpoint by training? | The training entry point exists. The full 100-epoch run has not been repeated. Scoring and pruning check the original file digest. |
 | Can I recompute every paper table? | The six-cap AP scan, ten-draw confidence intervals, official validation and first-engine AP include reported results beyond the local rerun. |
 | Can I recover Table VIII from the pilot? | No. The pilot has two models and three cycles. The paper used nine models and five cycles. The complete original logs and timing order were unavailable for this review. |
-| Can I measure new device results? | Follow the [board guide](jetson.md) when hardware is available. The new schedule rotates models deterministically. Keep new reports separate from the paper. |
+| Can I measure new device results? | Follow the [board guide](jetson.md). The new schedule rotates models deterministically. Keep new reports separate from the paper. |
 
 目前无法仅靠仓库还原原始权重。未完整重跑训练、六档 AP 扫描、十次随机校准、官方评分和首轮引擎精度。历史三轮数据不能验证表 VIII。新的板端结果应独立保存。
 

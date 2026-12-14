@@ -11,6 +11,71 @@ from replay import DATA
 
 
 class TimingTests(unittest.TestCase):
+    def test_late_samples_excluded(self):
+        from jetson import run
+        from unittest.mock import patch
+        import subprocess
+        with TemporaryDirectory() as tmp, patch.object(run.subprocess, "Popen") as launch, \
+                patch.object(run.subprocess, "run"), patch.object(run, "parse"):
+            stats = Path(tmp)/"window.stats"
+            row = b"GR3D_FREQ 0%@[305] gpu@46C VDD_IN 6071mW\n"
+            def monitor_start(command, stdout, stderr):
+                self.assertIn("50", command)
+                stdout.buffer.write(row)
+                stdout.flush()
+                child = launch.return_value
+                child.poll.return_value = None
+                def finish(timeout):
+                    if timeout == 5:
+                        raise subprocess.TimeoutExpired("sudo", 5)
+                    stdout.buffer.write(row)
+                    stdout.flush()
+                child.wait.side_effect = finish
+                return child
+            launch.side_effect = monitor_start
+            run.capture(["trtexec"], Path(tmp)/"log", stats, run.monitor_commands(True)[1])
+            self.assertEqual(stats.read_bytes(), row)
+
+    def test_build_refresh(self):
+        from jetson import run
+        from unittest.mock import patch
+        import subprocess
+        with patch.object(run.subprocess, "Popen") as launch, patch.object(run, "refresh") as renew:
+            job = launch.return_value.__enter__.return_value
+            job.wait.side_effect = [subprocess.TimeoutExpired("trtexec", 60), 0]
+            run.build_engine(["trtexec"], None, True)
+            renew.assert_called_once_with()
+            job.kill.assert_not_called()
+            job.wait.side_effect = [subprocess.TimeoutExpired("trtexec", 60)]
+            renew.side_effect = subprocess.CalledProcessError(1, "sudo")
+            with self.assertRaises(subprocess.CalledProcessError):
+                run.build_engine(["trtexec"], None, True)
+            job.kill.assert_called_once_with()
+
+    def test_board_monitor(self):
+        from jetson import run
+        from unittest.mock import patch
+        from subprocess import CompletedProcess
+        clock, monitor = run.monitor_commands(True)
+        self.assertEqual(clock, ["/usr/bin/sudo", "-n", "/usr/bin/jetson_clocks", "--show"])
+        self.assertEqual(monitor, ["/usr/bin/sudo", "-n", "/usr/bin/tegrastats", "--interval", "500"])
+        text = "GR3D_FREQ 0%@[305] NVDEC off gpu@45.937C tj@46.906C VDD_IN 6071mW/6071mW"
+        self.assertEqual(analyze.sensors(text), dict(samples=1, gpu_mhz=305, gpu_c=45.937, vdd_in_mw=6071))
+        with patch.object(run.subprocess, "run") as call, patch("builtins.print"):
+            call.return_value = CompletedProcess([], 124, text, "")
+            run.probe(monitor)
+            self.assertEqual(call.call_args.args[0], [
+                "/usr/bin/sudo", "-n", "/usr/bin/timeout", "-k", "2", "4",
+                "/usr/bin/tegrastats", "--interval", "500"])
+            self.assertEqual(run.bounded_monitor(["tegrastats"], 90),
+                             ["/usr/bin/timeout", "-k", "2", "90", "tegrastats"])
+            call.return_value = CompletedProcess([], 124, text.replace("@[305]", ""), "")
+            with self.assertRaises(ValueError):
+                run.probe(monitor)
+            call.return_value = CompletedProcess([], 1, "", "sudo denied")
+            with self.assertRaises(RuntimeError):
+                run.probe(monitor)
+
     def test_panel(self):
         states = json.loads((DATA/"states.json").read_text())
         expected = {v for k, v in states.items() if k.split("/")[1] in {"1", "4"}}
@@ -92,7 +157,7 @@ class TimingTests(unittest.TestCase):
         from unittest.mock import patch
         from jetson import run
 
-        def simulate(cmd, log, stats):
+        def simulate(cmd, log, stats, monitor_cmd, renew):
             text = "TensorRT version: 10.7.0\n"
             if stats is None:
                 Path(cmd[2].split("=", 1)[1]).write_bytes(b"mock engine")

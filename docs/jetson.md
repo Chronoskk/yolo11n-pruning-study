@@ -38,6 +38,22 @@ python3 run.py
 python3 run.py --smoke --output ../trial-v05
 ```
 
+### Restricted monitoring permissions / 采样权限
+
+If ordinary users see only `GR3D_FREQ 0%` or cannot query clocks, use this alternative smoke command in the same terminal after verifying the bundle.
+
+```sh
+sudo -v && python3 run.py --smoke --sudo-monitor --output ../trial-v05-monitor
+```
+
+Only the fixed clock query and tegrastats commands use sudo. A four-second probe checks telemetry before the build. Python and TensorRT run as your user. Cached authorization can expire during a long run. Validate monitoring access for the entire session before starting five cycles.
+
+若普通用户看不到 GPU 频率或无法查询时钟，校验包后在同一终端用上面的命令替代普通试跑。仅时钟查询和采样使用管理员权限。授权过期会中断实验，先验证基线，暂勿直接启动五轮任务。
+
+Optional `--refresh-sudo` calls `sudo -n -v` before each job and every 60 seconds during engine construction. This extends the terminal's authorization during the experiment. Use it only in a trusted session. Run `sudo -k` afterwards to invalidate the cached timestamp. No system policy changes are required. Test with smoke first. The sampler has a 50-second limit per timing window. Startup and timing must fit inside it. Late samples after trtexec returns are discarded.
+
+长时实验可显式加 `--refresh-sudo`，在每项任务前及构建期间每分钟刷新当前终端的授权。先用同样选项试跑，结束后可用 `sudo -k` 使缓存失效。采样上限为 50 秒，包含进程启动，超出上限会中断。等待监控退出时新增的采样会被截去。
+
 ### Smoke checkpoint / 试跑验收
 
 The first command verifies file digests and the schedule only. The second should create `../trial-v05/smoke.json`. Before a full run, inspect the following.
@@ -50,7 +66,7 @@ The first command verifies file digests and the schedule only. The second should
 
 ### Full run / 正式运行
 
-Only start the full run when the board can be dedicated to the experiment. Budget roughly five hours based on the earlier pilot. Allow several GB of free storage for engines, timing caches and logs. Actual time and size vary. Each command requires a fresh result directory. A stopped run is incomplete.
+Only start the full run when the board can be dedicated to the experiment. Allow six hours or more if builds take 210 seconds and measurements take 50 seconds including cleanup. Allow several GB of free storage for engines, timing caches and logs. Actual time and size vary. Each command requires a fresh result directory. A stopped run is incomplete.
 
 试跑通过后再运行以下命令。默认不启动正式实验。运行期间避免其他 GPU 任务，保留整个结果目录。中断后不合并残缺的轮次。
 
@@ -70,6 +86,6 @@ python3 analyze.py ../run-v05 --output ../report-v05
 
 ## Validation boundary / 验证范围
 
-Desktop checks cover model export, dry run, archived pilot log parsing and a simulated five-cycle integration test. The new Jetson runner still needs a physical device trial. Keep results separate from the original paper summaries.
+Desktop checks cover model export, dry run, archived pilot log parsing and a simulated five-cycle integration test. The [board rerun](jetson-rerun.md) covers all five cycles on one Orin Nano. Keep results separate from the original paper summaries.
 
-已完成桌面端导出、包校验、旧日志回放和模拟流程检查。新脚本尚未在实体板上验证。请勿将模拟结果或三轮试验填入论文五轮表。
+已完成桌面端导出、包校验、旧日志回放和模拟流程检查。已在一台 Orin Nano 上完成五轮实测。请勿将模拟结果或三轮试验填入论文五轮表。

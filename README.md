@@ -27,7 +27,7 @@ The first command checks **18 ordered selections** at 1%, 2% and 4% and **36 par
 | Recompute Taylor scores and development AP | Original checkpoint, VisDrone and study environment | [Study](docs/study.md) |
 | Measure GPU compute time | Bundle made with the original checkpoint and a Jetson Orin Nano | [Jetson](docs/jetson.md) |
 
-**Scope** · Weights and images are external. Newly trained models can be evaluated separately. The fixed scoring and pruning paths require the original checkpoint. GitHub Actions runs lightweight checks only. The new timing runner awaits board validation. [Validation record and limits](docs/validation.md)
+**Scope** · Weights and images are external. Newly trained models can be evaluated separately. The fixed scoring and pruning paths require the original checkpoint. GitHub Actions runs lightweight checks only. The [Jetson rerun](docs/jetson-rerun.md) includes 198 measurement windows. [Validation record and limits](docs/validation.md)
 
 ## A one-group exchange
 
@@ -67,4 +67,10 @@ D and L identify direct and letterbox calibration. The number is the cap in perc
 
 In Table VIII, D1 X had the largest mean reduction (0.567%), yet reached the 1% threshold in only one cycle. **None of eight candidates passed all five cycles.** The metric covers TensorRT GPU compute time only. Engine AP was evaluated on the first build.
 
-Run `python figures.py` to rebuild the three charts. See the [evidence guide](docs/evidence.md) for selection rules, timing definitions and limits.
+## Jetson rerun · 2026-12-14
+
+D4 G led by mean reduction (0.403%) and passed once. No candidate passed more than twice. Seven of ten hits occurred in cycle 2, which had the slowest baseline. [Compare the five cycles with Table VIII](docs/jetson-rerun.md).
+
+![Paired P50 changes across five new builds per candidate](assets/jetson-rerun.svg)
+
+Run `python figures.py` to rebuild the four charts. See the [evidence guide](docs/evidence.md) for selection rules, timing definitions and limits.

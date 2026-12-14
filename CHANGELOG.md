@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added the five-cycle Jetson rerun, window-level checks and a comparison with Table VIII.
+- Added optional privileged monitoring, a telemetry probe and opt-in sudo refresh during long builds.
+
 - Clarified offline checks, required inputs, historical results and board validation status.
 - Added a verification record, contribution guidance and a smoke-test checklist.
 
