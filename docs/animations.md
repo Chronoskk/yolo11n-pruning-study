@@ -32,12 +32,20 @@ python telemetry.py outputs/run-v05-formal --dashboard outputs/jetson-telemetry.
 
 See [detection examples](detections.md) for the separate ONNX inference and box-map workflow. 检测框动画需单独运行推理，详见[示例说明](detections.md)。
 
+## Cover and charts / 封面与静态图
+
+The cover arranges the 32 eight-channel groups of layer 7 in four rows. Pale tiles mark the eight groups removed by both rules. The raised tiles show the global-only (7.32) and scale-max-only (7.136) removals at the 4% cap with direct calibration. The layout illustrates group membership, not spatial positions in a feature map.
+
+封面把第 7 层的 32 个通道组分成四行。浅蓝色为共同移除的八组，橙色为全局排序独有的 7.32，青色为最大秩独有的 7.136。方块位置表示分组顺序，与特征图空间位置无关。
+
 ## Rebuild / 重新生成
 
-Run from the repository root. Viewing the GIFs requires no installation. Only the animation generator needs Pillow.
+Run from the repository root. Viewing the GIFs requires no installation. The four static SVG figures need only the standard library. The covers and GIFs use Pillow.
 
 ```sh
+python figures.py
 python -m pip install "Pillow>=10"
+python cover.py
 python animate_results.py
 python animate_pruning.py
 python animate_telemetry.py

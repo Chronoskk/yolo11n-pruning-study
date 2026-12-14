@@ -23,10 +23,12 @@ class DocumentationTests(unittest.TestCase):
                 if link.startswith("https://"):
                     continue
                 path, _, anchor = link.partition("#")
-                target = page.parent / path
+                target = page.parent / path if path else page
                 self.assertTrue(target.is_file(), link)
                 if anchor:
-                    self.assertIn("## " + anchor, target.read_text(encoding="utf-8").lower())
+                    headings = re.findall(r"^#{1,6} (.+)$", target.read_text(encoding="utf-8"), re.M)
+                    self.assertIn(anchor, [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
+                                           for h in headings], link)
 
     def test_exchange(self):
         plans = {(r["mode"], r["rule"]): set(r["groups"].split())
@@ -42,9 +44,26 @@ class DocumentationTests(unittest.TestCase):
         def commands(page):
             text = (ROOT / page).read_text(encoding="utf-8")
             return re.search(r"```sh\n(.*?)\n```", text, re.S).group(1).splitlines()
-        expected = ["python replay.py", "python -m jetson.pilot", "python -m unittest -v"]
+        expected = ["python replay.py", "python -m unittest -v test_board_report",
+                    "python -m jetson.pilot", "python -m unittest -v"]
         for name in ("README.md", "README_CN.md"):
             self.assertEqual(commands(name), expected)
+
+    def test_landing_pages(self):
+        rerun = read("jetson-rerun/summary")[1:]
+        best = min(rerun, key=lambda r: float(r["delta_pct"]))
+        self.assertEqual(best["model"], "d4g")
+        for file, lang in [("README.md", ""), ("README_CN.md", "-zh")]:
+            text = (ROOT / file).read_text(encoding="utf-8")
+            self.assertIn(f"(assets/cover{lang}.png)", text)
+            self.assertEqual(len(re.findall(r"\]\(#", text)), 5)
+            self.assertEqual(text.count("<summary>"), 6)
+            self.assertEqual(text.count("</details>"), 6)
+            visible = re.sub(r"<details>.*?</details>", "", text, flags=re.S)
+            self.assertEqual(visible.count(".gif)"), 1)
+            self.assertIn(f"(assets/pruning{lang}.gif)", visible)
+            self.assertEqual(text.count(".gif)"), 5)
+            self.assertIn(f"{abs(float(best['delta_pct'])):.3f}% | {best['hits']}", visible)
 
     def test_reported_results(self):
         # Keep both language editions aligned with the archived paper summaries.
