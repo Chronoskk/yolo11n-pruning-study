@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Animated the layer 7 channel selections and structural slice for global and scale-max ranking at the 4% cap.
+
 ## [v0.6.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.5.0...v0.6.0)
 
 - Verified 585 archive entries and documented seven timing warnings. The original device archive stays private.

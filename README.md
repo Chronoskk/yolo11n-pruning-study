@@ -35,7 +35,9 @@ The first command checks **18 ordered selections** at 1%, 2% and 4% and **36 par
 
 ## A one-group exchange
 
-![Selection from 60 groups and the one-group exchange on layer 7](assets/workflow.svg)
+![Layer 7 pruning. Global removes channels 32–39 and scale-max removes 136–143. Each keeps 184 channels.](assets/pruning.gif)
+
+Each block represents eight channels. The numbers show the order in which each rule selects nine groups. The last frame highlights the groups retained by only one rule. [Static diagram](assets/workflow.svg) · [Rebuild the animation](docs/animations.md)
 
 In the output, `7.32` means layer 7, starting at zero-based channel 32. With direct resize and a 4% cap, global removes channels **32–39**. Mean-rank and scale-max remove **136–143** instead. The other eight groups match. All three retain 2,490,270 of 2,591,790 parameters.
 
