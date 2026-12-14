@@ -6,6 +6,10 @@
 
 **Does ranking channels by object size help small-object detection?** At the 4% cap with direct resize on a fixed subset, swapping one group raised Small AP by 0.178 points over global ranking. Both models trailed the unpruned baseline. Across ten random draws, neither calibration transform showed a consistent gain.
 
+![Direct resize on the fixed subset across six pruning budgets. Scale-max gains 0.178 AP points over global at 4%.](assets/ap-sweep.gif)
+
+[Six-budget table](data/budget.csv) · [Jetson rerun](docs/jetson-rerun.md) · [v0.6.0](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v0.6.0)
+
 This repository accompanies *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano* by Fengyuan Dong and Zexing Liu.
 
 ## Start here
@@ -71,6 +75,8 @@ In Table VIII, D1 X had the largest mean reduction (0.567%), yet reached the 1% 
 
 D4 G led by mean reduction (0.403%) and passed once. No candidate passed more than twice. Seven of ten hits occurred in cycle 2, which had the slowest baseline. [Compare the five cycles with Table VIII](docs/jetson-rerun.md).
 
-![Paired P50 changes across five new builds per candidate](assets/jetson-rerun.svg)
+![Five Jetson cycles. Seven candidates passed in cycle 2 and none passed all five.](assets/cycle-sweep.gif)
+
+[Static comparison](assets/jetson-rerun.svg) · [Cycle data](data/jetson-rerun/cycles.csv) · [Rebuild the animations](docs/animations.md)
 
 Run `python figures.py` to rebuild the four charts. See the [evidence guide](docs/evidence.md) for selection rules, timing definitions and limits.

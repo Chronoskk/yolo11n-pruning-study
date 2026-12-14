@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## [v0.6.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.5.0...v0.6.0)
+
+- Verified 585 archive entries and documented seven timing warnings. The original device archive stays private.
+- Added bilingual animations for the six pruning budgets and five Jetson cycles.
 
 - Added the five-cycle Jetson rerun, window-level checks and a comparison with Table VIII.
 - Added optional privileged monitoring, a telemetry probe and opt-in sudo refresh during long builds.
-
 - Clarified offline checks, required inputs, historical results and board validation status.
 - Added a verification record, contribution guidance and a smoke-test checklist.
 

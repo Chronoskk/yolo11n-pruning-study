@@ -6,6 +6,10 @@
 
 **按目标尺寸给通道组排序，能提高小目标检测精度吗？** 在固定校准集上，直接缩放、4% 预算下替换一个通道组，Small AP 比全局排序高 0.178 个百分点，仍低于未剪枝基线。但在十次随机抽样中，两种校准方式都没有显示稳定增益。
 
+![固定校准子集上直接缩放的六档预算对比。4% 时最大秩比全局排序高 0.178 个百分点。](assets/ap-sweep-zh.gif)
+
+[六档预算数据](data/budget.csv) · [实板报告](docs/jetson-rerun.md) · [v0.6.0](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v0.6.0)
+
 本仓库配套论文 *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano*，作者为 Fengyuan Dong 和 Zexing Liu。
 
 ## 从这里开始
@@ -71,6 +75,8 @@ D、L 分别表示直接缩放和等比例补边，数字为预算百分比，G�
 
 五轮复测中，D4 G 的平均耗时降幅最大（0.403%），仅一轮达标。八个候选最多达标两轮，与论文关于稳定加速的结论一致。第二轮基线最慢，10 次达标中有 7 次出现在这一轮。[查看逐轮对照与复算方法](docs/jetson-rerun.md)
 
-![五轮实测相对同轮基线的 P50 变化](assets/jetson-rerun.svg)
+![Jetson 五轮 P50 变化，第二轮七个候选达标，全部五轮均达标的候选为零。](assets/cycle-sweep-zh.gif)
+
+[静态对照图](assets/jetson-rerun.svg) · [逐轮数据](data/jetson-rerun/cycles.csv) · [重建动图](docs/animations.md)
 
 运行 `python figures.py` 可重新生成四张图。[数据说明](docs/evidence.md)记录了选组规则、各项指标的定义和复现范围。
