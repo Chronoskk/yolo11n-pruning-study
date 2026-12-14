@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Compared detections across three development scenes using box maps and an offline viewer for local images.
 - Added a bilingual replay of all 198 timing windows and an optional offline viewer for private sensor samples.
 - Animated the layer 7 channel selections and structural slice for global and scale-max ranking at the 4% cap.
 

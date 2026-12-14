@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VisDrone · 剪枝前后检测对比</title>
+<style>
+body{margin:0;background:#091629;color:#f5faff;font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1300px;margin:auto;padding:22px 3%}h1{margin:3px 0;font-size:clamp(21px,3vw,30px)}small{letter-spacing:2px;font-weight:700;color:#53e5ca}
+header,nav,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}header{justify-content:space-between}button,select{font:inherit;color:inherit;background:#1a304c;border:1px solid #39506c;border-radius:7px;padding:7px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#53e5ca;color:#081328}label{cursor:pointer}input{accent-color:#53e5ca}
+svg{background:#041024;width:100%;display:block;border-radius:10px;max-height:69vh}
+p{color:#b7c7de;margin:6px 0;font-size:14px}#detail{color:#fff;font-size:16px}#numbers button{padding:4px 12px}#boxes rect{vector-effect:non-scaling-stroke}#stats{margin-left:auto}#file{overflow-wrap:anywhere}
+</style>
+<main>
+<small>VISDRONE　 /　 YOLO11n　 /　 ONNX</small>
+<header><h1>同一场景，三种模型</h1><select id="scene" aria-label="选择场景"><option>01　轿车密集</option><option>02　行人密集</option><option>03　小目标密集</option></select></header>
+<nav><button id="base">未剪枝</button><button id="d4g">4% 全局排序</button><button id="d4m">4% 最大秩</button><button id="play">暂停轮播</button><span id="stats"></span></nav>
+<footer><label style="color:#53e5ca"><input type="checkbox" checked id="tp">匹配预测</label><label style="color:#ffbb70"><input type="checkbox" checked id="fp">未匹配预测</label><label style="color:#ff8ba2"><input type="checkbox" checked id="fn">未匹配标注</label><label><input type="checkbox" id="truth">全部标注</label></footer>
+<svg id="view" viewBox="0 0 1920 1080" aria-label="原始图像与检测框"><image id="photo" width="1920" height="1080"/><g id="boxes"></g></svg>
+<nav id="numbers"></nav><p id="detail" aria-live="polite"></p><p id="file"></p>
+<p>点击编号放大同一个目标，再切换模型或继续轮播。白色虚线框为选中标注。悬停预测框查看类别和置信度。</p>
+<p>三个场景来自 801 张开发集图像。展示全部类别，置信度 ≥ 0.25，同类 IoU ≥ 0.50 时一对一匹配。匹配数只用于解释画面。D4 M 和 D4 X 选组相同，使用同一份导出模型。</p>
+</main>
+<script>
+const data=__SCENES__,names=["行人","人群类别 people","自行车","轿车","厢式车","卡车","三轮车","带篷三轮车","公交车","摩托车"];
+const keys=["base","d4g","d4m"],el=id=>document.getElementById(id);
+let scene,idx=0,focusId=-1,timer=null;
+function render(){
+ const w=scene.width,h=scene.height,m=scene.models[keys[idx]],sel=scene.gt[focusId];
+ const hits=scene.gt.length-m.missed.length;
+ el("stats").textContent="匹配 "+hits+" / "+scene.gt.length+"　未匹配预测 "+(m.predictions.length-hits)+"　未匹配标注 "+m.missed.length;
+ keys.forEach((k,i)=>el(k).setAttribute("aria-pressed",i===idx));
+ const rect=(a,c,dash=false)=>{const [x,y,b,l]=a.bbox;return '<rect x="'+x+'" y="'+y+'" width="'+b+'" height="'+l+'" stroke="'+c+'" stroke-width="'+(dash?2:1.7)+'" fill="none" '+(dash?'stroke-dasharray="5 3"':'')+'><title>'+names[a.category_id-1]+(a.score?' '+a.score.toFixed(3):' 标注')+'</title></rect>'};
+ let marks="";
+ if(el("truth").checked) marks+=scene.gt.map(g=>rect(g,"white",true)).join("");
+ if(el("fn").checked) marks+=m.missed.map(i=>rect(scene.gt[i],"#ff739b")).join("");
+ for(const p of m.predictions){const ok=p.target!==null;if(el(ok?"tp":"fp").checked)marks+=rect(p,ok?"#32ffcb":"#ffb040")}
+ let view=[0,0,w,h],detail="共 "+scene.changes.length+" 个标注的匹配状态随模型改变。";
+ if(sel){
+  const [x,y,b,l]=sel.bbox,sw=Math.min(w,Math.max(260,b*6,l*9)),sh=sw*h/w;
+  view=[Math.min(w-sw,Math.max(0,x+b/2-sw/2)),Math.min(h-sh,Math.max(0,y+l/2-sh/2)),sw,sh];
+  const p=m.predictions.find(p=>p.target===focusId);
+  detail="目标 "+(scene.changes.indexOf(focusId)+1)+" · "+names[sel.category_id-1]+" · "+(p?"已匹配，置信度 "+p.score.toFixed(3):"当前阈值下未匹配");
+  marks+=rect(sel,"white",true);
+ }
+ el("view").setAttribute("viewBox",view.join(" "));
+ el("boxes").innerHTML=marks;el("detail").textContent=detail;
+ for(const b of el("numbers").children)b.setAttribute("aria-pressed",Number(b.value)===focusId);
+}
+function pause(){clearInterval(timer);timer=null;el("play").textContent="开始轮播"}
+function play(){timer=setInterval(()=>{idx=(idx+1)%3;render()},2900);el("play").textContent="暂停轮播"}
+function loadScene(){
+ scene=data[el("scene").selectedIndex];idx=0;focusId=-1;
+ const img=el("photo");img.setAttribute("href",scene.image);img.setAttribute("width",scene.width);img.setAttribute("height",scene.height);
+ el("file").textContent=scene.file_name+"　·　"+scene.width+" × "+scene.height;
+ el("numbers").textContent="差异目标";
+ [-1,...scene.changes].forEach((id,i)=>{const b=document.createElement("button");b.value=id;b.textContent=i||"全图";b.onclick=()=>{pause();focusId=id;render()};el("numbers").append(b)});
+ render();
+}
+el("scene").onchange=loadScene;
+keys.forEach((k,i)=>el(k).onclick=()=>{pause();idx=i;render()});
+for(const id of ["tp","fp","fn","truth"])el(id).onchange=render;
+el("play").onclick=()=>timer?pause():play();
+loadScene();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)play();else pause();
+</script></html>

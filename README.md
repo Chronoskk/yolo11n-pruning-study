@@ -65,6 +65,12 @@ Each draw paired the methods on the same 256 training images. The mean Small AP 
 | Direct | +0.0021 | [−0.0375, +0.0417] |
 | Letterbox | +0.0099 | [−0.0181, +0.0379] |
 
+## Do equal counts mean the same objects were detected?
+
+![Box maps for three development images. Each numbered label changes match status across models.](assets/detections.gif)
+
+Both 4% variants matched 34 labels in the first scene. Global matched car 1 while scale-max matched van 2. The animation cycles through the baseline, global and scale-max with fixed object IDs within each scene. [Scene selection, matching and reproduction](docs/detections.md)
+
 ## Did pruning reliably reduce GPU time?
 
 ![Eight candidates, mean paired GPU time change and hits across five cycles](assets/timing.svg)

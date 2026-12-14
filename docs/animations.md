@@ -30,6 +30,8 @@ With a private copy of the original archive, run the optional command below from
 python telemetry.py outputs/run-v05-formal --dashboard outputs/jetson-telemetry.html
 ```
 
+See [detection examples](detections.md) for the separate ONNX inference and box-map workflow. 检测框动画需单独运行推理，详见[示例说明](detections.md)。
+
 ## Rebuild / 重新生成
 
 Run from the repository root. Viewing the GIFs requires no installation. Only the animation generator needs Pillow.
