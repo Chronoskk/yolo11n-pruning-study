@@ -16,6 +16,20 @@ The last frame uses the recorded development Small AP for each completed model. 
 
 动画从四层共 60 个候选组中聚焦第 7 层的 32 组。4% 是全模型参数预算，第 7 层实际移除 72 个通道。按评分逐组选中后，代码一次性裁剪卷积输出、批归一化参数和后续模块的对应输入。结尾展示固定校准子集下两个完整模型的开发集 Small AP。中间步骤没有单独测量精度。
 
+## Board telemetry / 板端遥测
+
+The GIF joins [window statistics](../data/jetson-rerun/windows.csv) and [mean GR3D load](../data/jetson-rerun/load.csv) by cycle, run and model. The highlighted P50 is a TensorRT summary. The other tracks average 64 or 65 samples in that window. VDD_IN uses the first power reading in mW, displayed in watts. The cursor pauses at cycle boundaries. Frame duration is unrelated to wall time.
+
+GIF 使用仓库中的两个窗口级表格。各轮按实际执行次序排列。每个窗口标出 TensorRT 耗时中位数及四项硬件均值，窗口间没有插值。传感器采样包括启动和预热，因此不应按单次推理解释。图中各条纵轴范围固定且独立。
+
+With a private copy of the original archive, run the optional command below from the repository root. It verifies the 198 sensor file hashes and matches sample counts, clocks, temperatures and power to the committed tables before regenerating load.csv. The local Chinese dashboard embeds the four sensor readings for each sample. Keep the resulting HTML private.
+
+如本地已有原始归档，可执行以下命令，校验哈希与窗口均值、更新负载表并生成离线交互页。打开 HTML 可筛选模型、选择窗口和逐条播放采样。页面只读取内嵌数据，不联网。请将含逐条采样的页面保留在本地。
+
+```sh
+python telemetry.py outputs/run-v05-formal --dashboard outputs/jetson-telemetry.html
+```
+
 ## Rebuild / 重新生成
 
 Run from the repository root. Viewing the GIFs requires no installation. Only the animation generator needs Pillow.
@@ -24,6 +38,7 @@ Run from the repository root. Viewing the GIFs requires no installation. Only th
 python -m pip install "Pillow>=10"
 python animate_results.py
 python animate_pruning.py
+python animate_telemetry.py
 ```
 
 Windows defaults are Segoe UI and Microsoft YaHei. For other platforms set CHART_FONT, CHART_BOLD, CHART_ZH and CHART_ZH_BOLD to regular and bold font paths for English and Chinese. Fonts and Pillow versions can affect appearance.

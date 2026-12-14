@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added a bilingual replay of all 198 timing windows and an optional offline viewer for private sensor samples.
 - Animated the layer 7 channel selections and structural slice for global and scale-max ranking at the 4% cap.
 
 ## [v0.6.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.5.0...v0.6.0)

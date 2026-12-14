@@ -81,4 +81,10 @@ D4 G led by mean reduction (0.403%) and passed once. No candidate passed more th
 
 [Static comparison](assets/jetson-rerun.svg) · [Cycle data](data/jetson-rerun/cycles.csv) · [Rebuild the animations](docs/animations.md)
 
+### How did GPU conditions vary during timing?
+
+![Five cycles of GPU time P50 and window means for GPU load, clock, temperature and board input power.](assets/telemetry.gif)
+
+Each frame selects one of 198 windows. Across 12,721 samples, window mean GPU load ranged from 95.51% to 97.83%. Tracks use separate scales. The horizontal axis skips builds and waits. Telemetry includes startup and warm-up. These observations do not establish causality. [Windows](data/jetson-rerun/windows.csv) · [GPU load](data/jetson-rerun/load.csv) · [Offline replay](docs/animations.md)
+
 Run `python figures.py` to rebuild the four charts. See the [evidence guide](docs/evidence.md) for selection rules, timing definitions and limits.

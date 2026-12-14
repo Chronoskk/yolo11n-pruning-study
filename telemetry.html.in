@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jetson Orin Nano · 五轮遥测回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091629;color:#f5faff;font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;padding:30px 4%;margin:auto}small{color:#53e5ca;font-weight:700;letter-spacing:2px}h1{margin:6px 0 14px;font-size:clamp(21px,3vw,32px)}
+section{background:#10233c;border:1px solid #243e58;margin:18px 0;padding:20px;border-radius:16px}p{color:#b1c6de;margin:8px 0;font-size:14px}
+header,.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}button,select{color:#f5faff;background:#203c58;border:1px solid #395470;padding:8px 13px;border-radius:8px;font:inherit;cursor:pointer}button:hover{background:#345573}#play{background:#53e5ca;color:#0d1d34;font-weight:700}input{accent-color:#53e5ca;width:100%;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.sensor{background:#162e49;padding:12px;border-radius:10px;min-width:0}.value{font:bold 24px "Segoe UI",sans-serif;margin:6px 0}.sensor span{font-size:13px;color:#b1c6de}
+svg{display:block;width:100%;cursor:crosshair;overflow:visible}#history{margin:14px 0 3px}output{font-weight:600}#metrics{color:#53e5ca}button:disabled{opacity:.4}b{font-size:18px}
+@media(max-width:740px){.grid{grid-template-columns:1fr 1fr}section{padding:12px}main{padding:14px}.value{font-size:20px}}
+</style>
+<main>
+<small>JETSON ORIN NANO　 /　 MAXN_SUPER　 /　 2026-12-14</small>
+<h1>五轮实板遥测回放</h1>
+<header><span>9 个模型　·　198 个窗口　·　12,721 条采样</span><select id="model" aria-label="筛选模型"><option value="">全部模型</option></select></header>
+<section>
+<header><b>GPU 计算耗时 P50</b><output id="metrics"></output></header>
+<svg id="history" viewBox="0 0 980 133" aria-label="按执行顺序排列的窗口中位数"></svg>
+<input id="windowRange" type="range" min="0" value="0" aria-label="选择测速窗口">
+<div class="controls"><button id="prev">上一个</button><output id="position"></output><button id="next">下一个</button></div>
+<p>点击曲线或拖动滑块切换窗口。横向按测速顺序排列，竖线分隔构建轮次。P50 与 P95 取自整个窗口。</p>
+</section>
+<section>
+<header><b>窗口内的硬件采样</b><output id="sampleNo"></output></header>
+<p>卡片大字为光标处的单次读数。曲线下方为本窗口均值，功率取自整板输入端 VDD_IN。</p>
+<div class="grid" id="cards"></div>
+<input id="point" type="range" min="0" value="0" aria-label="选择采样点">
+<div class="controls"><button id="play">播放采样</button><select id="speed" aria-label="播放速度"><option value="500">1× 原始间隔</option><option value="125" selected>4× 加速</option><option value="50">10× 加速</option></select><span>采样间隔 500 ms</span></div>
+</section>
+<p>离线查看 · 仅含四项采样和窗口统计。采样包含启动与预热。相邻窗口之间省略构建和等待时间。功率和温度的变化不能单独解释延迟差异。</p>
+</main>
+<script>
+const data=__WINDOWS__;
+const $=id=>document.getElementById(id);
+let ids=[], w=0, s=0, timer=null;
+const specs=[["GPU 负载","%",0,"#a9b5ff"],["GPU 频率","MHz",0,"#70c7ff"],["GPU 温度","°C",2,"#ffbb70"],["整板功率","W",2,"#ff95ab"]];
+for(const m of new Set(data.map(([r])=>r.model))) $("model").add(new Option(m.toUpperCase(),m));
+const bounds=specs.map((_,k)=>{let a=data.flatMap(d=>d[1].map(v=>v[k]));return [Math.min(...a),Math.max(...a)]});
+function chart(values,lo,hi,index,width,height,col,cycles){
+ const x=i=>6+(width-12)*i/(values.length-1), y=v=>7+(hi-v)*(height-14)/(hi-lo);
+ let line="",seps="";
+ values.forEach((v,i)=>{
+ const begin=i===0||cycles&&cycles[i]!==cycles[i-1];
+ line+=(begin?"M":"L")+x(i)+" "+y(v);
+ if(i&&begin)seps+='<path stroke="#53708c" stroke-dasharray="4 4" d="M'+(x(i)+x(i-1))/2+' 0v'+height+'"/>';
+ });
+ return seps+'<path d="'+line+'" fill="none" stroke="'+col+'" stroke-width="2"/><path stroke="#bccde2" d="M'+x(index)+' 0v'+height+'"/><circle fill="'+col+'" stroke="#fff" stroke-width="2" cx="'+x(index)+'" cy="'+y(values[index])+'" r="4"/>';
+}
+function showPoint(){
+ const samples=data[ids[w]][1];
+ $("point").value=s;
+ $("sampleNo").textContent="采样 "+(s+1)+" / "+samples.length;
+ $("cards").innerHTML=specs.map(([name,unit,n,col],k)=>{
+ const v=samples.map(a=>a[k]), [lo,hi]=bounds[k],format=x=>(x/(k===3?1000:1)).toFixed(n)+" "+unit;
+ return '<div class="sensor">'+name+'<div class="value" style="color:'+col+'">'+format(v[s])+'</div><svg viewBox="0 0 206 92">'+chart(v,lo,hi,s,206,92,col)+'</svg><span>均值　'+format(v.reduce((a,b)=>a+b,0)/v.length)+'</span></div>';
+ }).join("");
+}
+function showWindow(){
+ const [r,samples]=data[ids[w]];
+ $("windowRange").value=w;
+ $("point").max=samples.length-1;
+ $("prev").disabled=w===0;$("next").disabled=w===ids.length-1;
+ $("position").textContent="窗口 "+(ids[w]+1)+"　·　第 "+r.cycle+" 轮　·　"+r.model.toUpperCase()+"　·　第 "+r.run+" 次";
+ $("metrics").textContent="P50 "+Number(r.p50_ms).toFixed(3)+" ms　 P95 "+Number(r.p95_ms).toFixed(3)+" ms";
+ $("history").innerHTML=chart(ids.map(i=>+data[i][0].p50_ms),6.88,7.22,w,980,133,"#53e5ca",ids.map(i=>data[i][0].cycle));
+ showPoint();
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="播放采样"}
+function selectWindow(i){stop();w=i;s=0;showWindow()}
+function filterModel(){ids=data.map((_,i)=>i).filter(i=>!$("model").value||$("model").value===data[i][0].model);$("windowRange").max=ids.length-1;selectWindow(0)}
+function play(){
+ timer=setInterval(()=>{
+ if(s+1<data[ids[w]][1].length){s++;showPoint()}
+ else if(w+1<ids.length){w++;s=0;showWindow()}
+ else stop();
+ },+$("speed").value);
+ $("play").textContent="暂停";
+}
+$("play").onclick=()=>timer?stop():play();
+$("speed").onchange=()=>{if(timer){stop();play()}};
+$("model").onchange=filterModel;
+$("windowRange").oninput=e=>selectWindow(+e.target.value);
+$("prev").onclick=()=>selectWindow(w-1);$("next").onclick=()=>selectWindow(w+1);
+$("point").oninput=e=>{stop();s=+e.target.value;showPoint()};
+function pick(e,el,n,pad){const box=el.getBoundingClientRect();return Math.round((n-1)*Math.max(0,Math.min(1,((e.clientX-box.left)/box.width-pad)/(1-2*pad))))}
+$("history").onclick=e=>selectWindow(pick(e,$("history"),ids.length,6/980));
+$("cards").onclick=e=>{const svg=e.target.closest("svg");if(svg){stop();s=pick(e,svg,data[ids[w]][1].length,6/206);showPoint()}};
+filterModel();
+</script></html>

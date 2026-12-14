@@ -17,6 +17,17 @@ def read(name):
 
 
 class JetsonReport(unittest.TestCase):
+    def test_telemetry_order(self):
+        from telemetry import joined
+        rows = joined()
+        self.assertEqual(len(rows), 198)
+        self.assertEqual(sum(int(r["samples"]) for r in rows), 12721)
+        loads = [float(r["gpu_load"]) for r in rows]
+        self.assertEqual((round(min(loads), 2), round(max(loads), 2)), (95.51, 97.83))
+        for name in ("telemetry.gif", "telemetry-zh.gif"):
+            with (ROOT / "assets" / name).open("rb") as stream:
+                self.assertEqual(stream.read(6), b"GIF89a")
+
     def test_recalculate(self):
         rows = read("windows.csv")
         windows = {(r["model"], int(r["cycle"]), int(r["run"])): r for r in rows}

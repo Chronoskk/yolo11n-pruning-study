@@ -81,4 +81,10 @@ D、L 分别表示直接缩放和等比例补边，数字为预算百分比，G�
 
 [静态对照图](assets/jetson-rerun.svg) · [逐轮数据](data/jetson-rerun/cycles.csv) · [重建动图](docs/animations.md)
 
+### 测速时，GPU 的工作状态如何变化？
+
+![五轮实板遥测回放。上方为 GPU 计算耗时 P50，下方为同一窗口的负载、频率、温度和整板输入功率均值。](assets/telemetry-zh.gif)
+
+每帧对应一个测速窗口。198 个窗口共采集 12,721 次，窗口平均 GPU 负载为 95.51%–97.83%。横轴省略构建和等待时间，各行纵轴独立。采样包含启动与预热，曲线仅展示同时发生的变化。[窗口数据](data/jetson-rerun/windows.csv) · [GPU 负载](data/jetson-rerun/load.csv) · [本地回放说明](docs/animations.md)
+
 运行 `python figures.py` 可重新生成四张图。[数据说明](docs/evidence.md)记录了选组规则、各项指标的定义和复现范围。
