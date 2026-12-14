@@ -12,12 +12,12 @@
 | Development AP | 801 images, CPU ONNX Runtime | Baseline, direct 4% global and direct 4% scale-max. All three prediction counts and twelve AP values matched the [reference](../data/dev_reference.json) within the [stated tolerance](study.md) |
 | Device preparation | Original checkpoint, desktop CPU | Nine exported models checked with one seeded input each. No device measurements |
 | Pilot | [18 timings](../data/pilot_timing.csv) | Six pairs of P50 and P95 matched the earlier three-cycle analysis |
-| [Jetson rerun](jetson-rerun.md) | 198 windows, 45 model-cycle pairs | Recomputed all paired results and three correlations from the exported tables |
+| [Jetson rerun](jetson-rerun.md) | 198 windows, 45 model-cycle pairs | Verified 585 manifest entries and recomputed all tables and correlations from raw logs |
 | Runner tests | Synthetic logs and simulated execution | Job order, paired statistics, telemetry parsing, rejection of incomplete results and changed files |
 
 The model and dataset rows describe local checks performed during development. The [CI workflow](../.github/workflows/replay.yml) uses Python 3.12 and installs no model dependencies. It runs unittest discovery and the saved-score replay. A green check does not establish numerical parity on another GPU or certify the board runner.
 
-本地使用原始数据和权重验证了两种校准变换、36 种选组方案和三个模型的开发集精度。三轮试验来自旧日志。新流程已完成五轮实板复测，下载的四份统计文件已独立复算。GitHub Actions 使用标准库环境，缺少依赖的测试会跳过。
+本地使用原始数据和权重验证了两种校准变换、36 种选组方案和三个模型的开发集精度。三轮试验来自旧日志。新流程已完成五轮实板复测，已从原始日志复算四份报告并核对清单中的 585 个文件。GitHub Actions 使用标准库环境，缺少依赖的测试会跳过。
 
 ## What remains open
 

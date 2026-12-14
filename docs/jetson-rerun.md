@@ -60,6 +60,24 @@ From the repository root, run the standard-library check with Python 3.12.
 python -m unittest -v test_board_report
 ```
 
-The check recomputes 45 paired rows, nine summaries and three correlations directly from windows.csv. Only four exported reports were reviewed here. Original engine hashes, raw logs, timestamps and exact execution order require the board archive. Retain run-v05-formal and its console log privately.
+The check recomputes 45 paired rows, nine summaries and three correlations directly from windows.csv.
 
-本地已复核四份报告的内部一致性。未取得本轮的原始日志、引擎、事件记录与完成清单，无法独立复核其哈希、执行先后及耗时。请在板端保留完整目录与控制台日志。此次为新测，论文原始五轮日志仍缺失。
+## 原始记录核验 / Raw archive audit
+
+| Check | Result |
+|---|---|
+| Manifest | 585/585 SHA-256 matches plus complete.json itself. No unlisted files |
+| Deployment | All nine local ONNX hashes matched the run plan |
+| Schedule | 45 builds and 198 measurements in the same order in the plan, events and console log |
+| Board state | MAXN_SUPER mode 2 at all seven recorded snapshots |
+| Time (UTC+8) | 2026-12-14 14:14:00.893 to approximately 20:09:25.228, or 5 h 55 min 24 s |
+| TensorRT | 243 successful logs, no error lines. 45 new timing caches |
+| Recalculation | windows.csv and cycles.csv identical byte for byte. Correlations equal after JSON parsing. Three SD cells differed by less than 7 × 10⁻¹⁸ ms |
+
+The end time adds the last event duration to its timestamp. Durations include monitor cleanup. All event gaps were under 0.25 s. Hash checks establish consistency with the downloaded manifest. The raw archive remains private.
+
+**Timing warnings.** TensorRT flagged seven windows for variability (CV 1.45–2.25%). Four were cycle 1, run 9 (base, D4 G, L1 M, D1 M). Those contribute to SD W and telemetry only. Three entered cycle 2 means (run 1 L4 M, run 2 D1 M, run 3 L1 M). D1 M and L1 M passed in that cycle. All windows were retained under the original rule. Even if both hits were discounted, no candidate could reach 5/5.
+
+**原始数据已核验。** 585 个文件与完成清单的哈希一致，另有清单本身。九个 ONNX 文件与计划一致，243 项任务顺序与事件记录及控制台日志相符。首项开始至末项结束约 5 小时 55 分 24 秒，含监控退出等待。重算后两个明细表逐字节一致，相关系数一致，仅有三个标准差在浮点末位不同。
+
+**波动告警。** 七个窗口收到 TensorRT 波动告警。首轮第九次的四个窗口仅影响构建内波动和遥测分析。第二轮有三个窗口进入配对均值，涉及 L4 M、D1 M 和 L1 M，后两者该轮达标。保留全部窗口，未事后筛选。原始引擎及日志仅在本地归档。本次核验针对新测数据，论文原始五轮记录仍缺失。
