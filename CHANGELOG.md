@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Added English and Chinese social preview cards built from the layer 7 selection and Jetson measurements.
 - Reorganized both READMEs with layer 7 covers, section navigation, on-demand animations and a side-by-side comparison of paper and device timings.
 - Compared detections across three development scenes using box maps and an offline viewer for local images.
 - Added a bilingual replay of all 198 timing windows and an optional offline viewer for private sensor samples.

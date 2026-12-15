@@ -38,6 +38,14 @@ The cover arranges the 32 eight-channel groups of layer 7 in four rows. Pale til
 
 封面把第 7 层的 32 个通道组分成四行。浅蓝色为共同移除的八组，橙色为全局排序独有的 7.32，青色为最大秩独有的 7.136。方块位置表示分组顺序，与特征图空间位置无关。
 
+## Social preview / 分享预览图
+
+[English PNG](../assets/social-preview.png) · [中文 PNG](../assets/social-preview-zh.png)
+
+These 1280 × 640 cards use the same layer 7 group exchange as the README cover. The footer counts unique models, model–cycle pairs and timing windows in the independent Jetson rerun. The PNG files are separate from the repository’s social preview setting.
+
+两张分享图沿用第 7 层的选组示意。底部数字取自独立实板复测，依次为模型数、引擎构建次数和测速窗口数。生成或提交图片不会自动修改 GitHub 分享预览设置。
+
 ## Rebuild / 重新生成
 
 Run from the repository root. Viewing the GIFs requires no installation. The four static SVG figures need only the standard library. The covers and GIFs use Pillow.
@@ -46,6 +54,7 @@ Run from the repository root. Viewing the GIFs requires no installation. The fou
 python figures.py
 python -m pip install "Pillow>=10"
 python cover.py
+python social_preview.py
 python animate_results.py
 python animate_pruning.py
 python animate_telemetry.py

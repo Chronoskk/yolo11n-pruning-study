@@ -30,6 +30,16 @@ class DocumentationTests(unittest.TestCase):
                     self.assertIn(anchor, [re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-")
                                            for h in headings], link)
 
+    def test_social_cards(self):
+        import struct
+        for name in ("social-preview.png", "social-preview-zh.png"):
+            image = ROOT / "assets" / name
+            self.assertLess(image.stat().st_size, 1_000_000)
+            with image.open("rb") as f:
+                self.assertEqual(f.read(8), bytes.fromhex("89504e470d0a1a0a"))
+                f.read(8)
+                self.assertEqual(struct.unpack(">II", f.read(8)), (1280, 640))
+
     def test_exchange(self):
         plans = {(r["mode"], r["rule"]): set(r["groups"].split())
                  for r in read("expected") if r["cap"] == "4"}
