@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [v0.7.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.6.0...v0.7.0)
 
 - Added English and Chinese social preview cards built from the layer 7 selection and Jetson measurements.
 - Reorganized both READMEs with layer 7 covers, section navigation, on-demand animations and a side-by-side comparison of paper and device timings.

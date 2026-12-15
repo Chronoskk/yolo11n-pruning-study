@@ -2,7 +2,7 @@
 
 **English** · [中文](README_CN.md)　 /　 [Quick start](#quick-start) · [Pruning](#pruning) · [Accuracy](#accuracy) · [Jetson](#jetson) · [Resources](#resources)
 
-[![Release v0.6.0](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v0.6.0) ![Python 3.12, standard library only](assets/runtime.svg) [![Check selection](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
+[![Release v0.7.0](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v0.7.0) ![Python 3.12, standard library only](assets/runtime.svg) [![Check selection](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
 
 **Does swapping one channel group help small-object detection?** With direct resize and a 4% parameter cap, scale-max beat global ranking by **0.178 percentage points** on one fixed calibration subset. Both trailed the unpruned baseline. Neither transform showed a consistent gain across ten random draws.
 

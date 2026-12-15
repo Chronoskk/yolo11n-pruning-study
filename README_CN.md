@@ -2,7 +2,7 @@
 
 **中文** · [English](README.md)　 /　 [快速复现](#快速复现) · [剪枝方法](#剪枝方法) · [检测精度](#检测精度) · [实板测速](#实板测速) · [研究资料](#研究资料)
 
-[![Release v0.6.0](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v0.6.0) ![Python 3.12，仅依赖标准库](assets/runtime.svg) [![自动测试](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
+[![Release v0.7.0](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v0.7.0) ![Python 3.12，仅依赖标准库](assets/runtime.svg) [![自动测试](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
 
 **换一个通道组，小目标检测会更准吗？** 在固定校准子集上，直接缩放、4% 参数预算下，最大秩排序比全局排序高 **0.178 个百分点**，仍低于未剪枝基线。论文另做了十次随机校准，两种校准方式均未显示稳定增益。
 
