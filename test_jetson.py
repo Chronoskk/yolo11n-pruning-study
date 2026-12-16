@@ -182,6 +182,25 @@ class TimingTests(unittest.TestCase):
             rows = analyze.collect(folder)
             self.assertEqual(len(rows), 198)
             self.assertTrue(all(r["hits"] == "0/5" for r in analyze.summarize(rows)[0][1:]))
+            manifest = folder/"complete.json"
+            original = manifest.read_bytes()
+            for name in ["before.json", "after.json", *(f"cycle{i}/state.json" for i in range(1, 6))]:
+                with self.subTest(omitted=name):
+                    record = json.loads(original)
+                    del record["files"][name]
+                    manifest.write_text(json.dumps(record), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, name):
+                        analyze.collect(folder)
+            manifest.write_bytes(original)
+            state = folder/"cycle1/state.json"
+            saved = state.read_bytes()
+            state.unlink()
+            with self.assertRaisesRegex(ValueError, "cycle1/state.json"):
+                analyze.collect(folder)
+            state.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "cycle1/state.json"):
+                analyze.collect(folder)
+            state.write_bytes(saved)
             (folder/"cycle1/1-base.log").write_bytes(b"changed")
             with self.assertRaises(ValueError):
                 analyze.collect(folder)

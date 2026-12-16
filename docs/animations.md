@@ -22,12 +22,13 @@ The GIF joins [window statistics](../data/jetson-rerun/windows.csv) and [mean GR
 
 GIF 使用仓库中的两个窗口级表格。各轮按实际执行次序排列。每个窗口标出 TensorRT 耗时中位数及四项硬件均值，窗口间没有插值。传感器采样包括启动和预热，因此不应按单次推理解释。图中各条纵轴范围固定且独立。
 
-With a private copy of the original archive, run the optional command below from the repository root. It verifies the 198 sensor file hashes and matches sample counts, clocks, temperatures and power to the committed tables before regenerating load.csv. The local Chinese dashboard embeds the four sensor readings for each sample. Keep the resulting HTML private.
+From the repository root, check a private copy of the original rerun archive. The first command only reads files. It checks the 198 sensor file hashes, sample counts, clocks, temperatures, power and mean GPU load against the manifest and reference tables. The optional second command writes a separate CSV and a private dashboard with per-sample data. Use new filenames in an existing directory.
 
-如本地已有原始归档，可执行以下命令，校验哈希与窗口均值、更新负载表并生成离线交互页。打开 HTML 可筛选模型、选择窗口和逐条播放采样。页面只读取内嵌数据，不联网。请将含逐条采样的页面保留在本地。
+在仓库根目录运行第一条命令，只读核对原始复测归档的 198 份采样文件摘要、采样数、频率、温度、功率和平均 GPU 负载。第二条命令可选，在已有目录中另存负载表和离线交互页。两个选项可以单独使用，请指定新文件名。页面嵌入逐条采样数据，请保留在本地。
 
 ```sh
-python telemetry.py outputs/run-v05-formal --dashboard outputs/jetson-telemetry.html
+python telemetry.py outputs/run-v05-formal
+python telemetry.py outputs/run-v05-formal --output outputs/load.csv --dashboard outputs/jetson-telemetry.html
 ```
 
 See [detection examples](detections.md) for the separate ONNX inference and box-map workflow. 检测框动画需单独运行推理，详见[示例说明](detections.md)。

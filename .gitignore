@@ -26,3 +26,8 @@ jetson-v05*/
 *.pem
 *.key
 .vscode/
+
+# Private viewer exports and per-scene annotations
+detections.html
+detection-examples.json
+jetson-telemetry.html

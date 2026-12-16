@@ -75,6 +75,32 @@ python3 run.py --execute --output ../run-v05
 python3 analyze.py ../run-v05 --output ../report-v05
 ```
 
+If the board requires privileged monitoring, use the following alternative in a trusted terminal. Run the smoke test first and inspect its results as described above. Use a fresh directory for each attempt.
+
+若采样需要管理员权限，在可信终端使用以下替代流程。先按上文检查试跑结果，每次使用新的输出目录。
+
+```sh
+sudo -v && python3 run.py --smoke --sudo-monitor --refresh-sudo --output ../trial-v05-refresh
+sudo -k
+```
+
+After the smoke checks pass, keep the session connected until the full run finishes. Invalidate the cached authorization even if interrupted. Analyze only a completed run.
+
+试跑通过后再执行正式任务，保持终端连接。即使中断也请执行 `sudo -k` 清除缓存授权。仅对完成的任务执行分析。
+
+```sh
+sudo -v && python3 -u run.py --execute --sudo-monitor --refresh-sudo --output ../run-v05-formal
+sudo -k
+```
+
+```sh
+python3 analyze.py ../run-v05-formal --output ../report-v05-formal
+```
+
+The analyzer requires manifest entries and matching hashes for `before.json`, `after.json` and a `state.json` in each of the five cycle directories. Keep these snapshots with the plan, events and measurements.
+
+分析器会检查运行前后及五轮共七份设备状态文件是否列入清单、文件是否存在、摘要是否一致。请随计划、事件和测量文件一并保存。
+
 ## 3. Interpretation / 结果解读
 
 - Five cycles each build nine engines with independent cache paths, FP32 and TF32 permitted. This is a new deterministic rotating order. The original full execution order was unavailable.

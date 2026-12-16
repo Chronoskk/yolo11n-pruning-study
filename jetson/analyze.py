@@ -89,17 +89,21 @@ def centered_correlations(rows):
 
 def collect(folder):
     record = json.loads((folder/"complete.json").read_text(encoding="utf-8"))
+    required = {"plan.json", "events.json", "before.json", "after.json"}
+    required.update(f"cycle{c}/state.json" for c, _, _ in schedule())
+    missing = required.difference(record["files"])
+    if missing:
+        raise ValueError("Missing manifest entries: " + ", ".join(sorted(missing)))
+    root = folder.resolve()
+    for rel, sha in record["files"].items():
+        path = (root/rel).resolve()
+        if not path.is_relative_to(root) or not path.is_file() or digest(path) != sha:
+            raise ValueError(f"Missing or changed file {rel}")
     config = json.loads((folder/"plan.json").read_text(encoding="utf-8"))
     if (digest(folder/"plan.json") != record["plan_sha256"]
             or config["jobs"] != list(map(list, schedule())) or config["build"] != BUILD
             or config["timing"] != TIMING or set(config["sha256"]) != set(PANEL)):
         raise ValueError("Plan mismatch")
-    for rel, sha in record["files"].items():
-        path = (folder/rel).resolve()
-        if not path.is_relative_to(folder.resolve()) or digest(path) != sha:
-            raise ValueError(f"Changed file {rel}")
-    if "events.json" not in record["files"]:
-        raise ValueError("Missing execution order")
     events = json.loads((folder/"events.json").read_text(encoding="utf-8"))
     if [(e["cycle"], e["run"], e["model"]) for e in events] != list(schedule()):
         raise ValueError("Execution order does not match the plan")

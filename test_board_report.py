@@ -3,6 +3,8 @@ import csv
 import json
 import math
 import unittest
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from pathlib import Path
 from statistics import fmean, stdev
 
@@ -17,6 +19,38 @@ def read(name):
 
 
 class JetsonReport(unittest.TestCase):
+    def test_telemetry_exports(self):
+        import telemetry
+        points = [(row, []) for row in telemetry.joined()]
+        with TemporaryDirectory() as tmp, patch.object(telemetry, "extraction", return_value=points), \
+                patch("builtins.print"):
+            csv_path = Path(tmp)/"load.csv"
+            dashboard = Path(tmp)/"dashboard.html"
+            with patch.object(Path, "open", autospec=True, side_effect=Path.open) as opened:
+                telemetry.main([tmp])
+                for call in opened.call_args_list:
+                    mode = call.args[1] if len(call.args) > 1 else call.kwargs.get("mode", "r")
+                    self.assertEqual(mode, "r")
+            options = [tmp, "--output", str(csv_path), "--dashboard", str(dashboard)]
+            telemetry.main(options)
+            self.assertEqual(csv_path.read_text(), (REPORT/"load.csv").read_text())
+            self.assertNotIn("__WINDOWS__", dashboard.read_text(encoding="utf-8"))
+            for flag, path in [("--output", csv_path), ("--dashboard", dashboard)]:
+                path.write_bytes(b"preserve")
+                with patch("sys.stderr"), self.assertRaises(SystemExit):
+                    telemetry.main([tmp, flag, str(path)])
+                self.assertEqual(path.read_bytes(), b"preserve")
+
+    def test_mismatched_load_blocks_export(self):
+        import telemetry
+        points = [(row, []) for row in telemetry.joined()]
+        points[0][0]["gpu_load"] = "0.000000"
+        with TemporaryDirectory() as tmp, patch.object(telemetry, "extraction", return_value=points):
+            out = Path(tmp)/"new.csv"
+            with self.assertRaisesRegex(ValueError, "GPU load mismatch"):
+                telemetry.main([tmp, "--output", str(out)])
+            self.assertFalse(out.exists())
+
     def test_telemetry_order(self):
         from telemetry import joined
         rows = joined()

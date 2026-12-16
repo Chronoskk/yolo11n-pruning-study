@@ -7,10 +7,9 @@ import re
 from pathlib import Path
 from statistics import mean
 
-from replay import DATA, read
+from replay import read
 from jetson.protocol import digest, schedule
 
-FOLDER = DATA / "jetson-rerun"
 KEYS = ("cycle", "run", "model")
 PATTERN = re.compile(r"GR3D_FREQ ([\d.]+)%@\[([\d.]+)\].*?gpu@([\d.]+)C.*?VDD_IN ([\d.]+)mW")
 
@@ -55,18 +54,31 @@ def joined():
     return result
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--output", type=Path, help="Export window loads to a new CSV file")
     parser.add_argument("--dashboard", type=Path, help="Optional private offline HTML output")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    paths = [p.resolve() for p in (args.output, args.dashboard) if p]
+    if len(set(paths)) != len(paths) or any(p.exists() or not p.parent.is_dir() for p in paths):
+        parser.error("Choose distinct new files in existing directories")
     points = list(extraction(args.folder))
-    with (FOLDER/"load.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=(*KEYS, "gpu_load"), extrasaction="ignore")
-        writer.writeheader()
-        writer.writerows(r for r, _ in points)
-    print(len(points), "windows,", sum(len(s) for _, s in points), "samples")
+    for (row, _), expected in zip(points, joined(), strict=True):
+        if row != expected:
+            raise ValueError("GPU load mismatch at cycle {cycle}, run {run}, model {model}".format(**row))
+    if args.output:
+        with args.output.open("x", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=(*KEYS, "gpu_load"), extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(r for r, _ in points)
     if args.dashboard:
         template = Path(__file__).with_name("telemetry.html.in").read_text(encoding="utf-8")
         html = template.replace("__WINDOWS__", json.dumps(points, separators=(",", ":")).replace("<", r"\u003c"))
-        args.dashboard.write_text(html, encoding="utf-8")
+        with args.dashboard.open("x", encoding="utf-8") as stream:
+            stream.write(html)
+    print("Verified", len(points), "windows,", sum(len(s) for _, s in points), "samples")
+
+
+if __name__ == "__main__":
+    main()
