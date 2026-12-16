@@ -2,13 +2,15 @@
 
 **中文** · [English](README.md)　 /　 [快速复现](#快速复现) · [剪枝方法](#剪枝方法) · [检测精度](#检测精度) · [实板测速](#实板测速) · [研究资料](#研究资料)
 
-[![Release v0.7.0](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v0.7.0) ![Python 3.12，仅依赖标准库](assets/runtime.svg) [![自动测试](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
+[![Pre-release v1.0.0-rc.1](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v1.0.0-rc.1) ![Python 3.12，仅依赖标准库](assets/runtime.svg) [候选版测试记录](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml?query=branch%3Av1.0.0-rc.1)
 
 **换一个通道组，小目标检测会更准吗？** 在固定校准子集上，直接缩放、4% 参数预算下，最大秩排序比全局排序高 **0.178 个百分点**，仍低于未剪枝基线。论文另做了十次随机校准，两种校准方式均未显示稳定增益。
 
 **参数变少，Jetson 就会更快吗？** 五轮实板复测中，**8 个候选均未稳定加速**。达标要求是每轮的 GPU 计算耗时中位数都比同轮基线至少低 1%。
 
 ## 快速复现
+
+**发布候选版** · [验收记录](docs/validation.md) · [相对 v0.7.0 的改动](CHANGELOG.md)。下方命令可离线核对仓库中的实验结果。
 
 在仓库根目录用 Python 3.12 运行。以下命令只需标准库，无需下载权重或数据。
 

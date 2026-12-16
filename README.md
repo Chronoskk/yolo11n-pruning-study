@@ -2,13 +2,15 @@
 
 **English** · [中文](README_CN.md)　 /　 [Quick start](#quick-start) · [Pruning](#pruning) · [Accuracy](#accuracy) · [Jetson](#jetson) · [Resources](#resources)
 
-[![Release v0.7.0](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v0.7.0) ![Python 3.12, standard library only](assets/runtime.svg) [![Check selection](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
+[![Pre-release v1.0.0-rc.1](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v1.0.0-rc.1) ![Python 3.12, standard library only](assets/runtime.svg) [Candidate test runs](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml?query=branch%3Av1.0.0-rc.1)
 
 **Does swapping one channel group help small-object detection?** With direct resize and a 4% parameter cap, scale-max beat global ranking by **0.178 percentage points** on one fixed calibration subset. Both trailed the unpruned baseline. Neither transform showed a consistent gain across ten random draws.
 
 **Do fewer parameters make inference faster?** On the Jetson Orin Nano, **none of eight candidates** reduced median GPU compute time by at least 1% against the same-cycle baseline in every one of five builds.
 
 ## Quick start
+
+**Release candidate** · [Validation record](docs/validation.md) · [Changes since v0.7.0](CHANGELOG.md). The commands below check the supplied results offline.
 
 Run from the repository root with Python 3.12. These commands work offline with the standard library alone.
 

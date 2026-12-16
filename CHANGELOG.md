@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.0.0-rc.1](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.7.0...v1.0.0-rc.1)
+
+- Full Jetson analysis now requires both board snapshots and all five cycle snapshots in the manifest. Missing or changed files stop analysis.
+- `telemetry.py` checks the archived GPU loads by default. Use `--output` for a separate CSV. Both CSV and dashboard exports require new filenames.
+- Added [monitored board commands](docs/jetson.md), regression tests and ignore rules for private viewer files. The reference tables and figures are unchanged.
+
+实板分析新增七份状态记录的完整性检查。遥测脚本默认只读，另存 CSV 需指定 `--output`，导出文件不再覆盖旧文件。补充了采样权限说明、回归测试和私有文件忽略规则。实验表格与图表保持不变。
+
 ## [v0.7.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.6.0...v0.7.0)
 
 - Added English and Chinese social preview cards built from the layer 7 selection and Jetson measurements.

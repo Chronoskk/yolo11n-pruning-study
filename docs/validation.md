@@ -19,6 +19,21 @@ The model and dataset rows describe local checks performed during development. T
 
 本地使用原始数据和权重验证了两种校准变换、36 种选组方案和三个模型的开发集精度。三轮试验来自旧日志。新流程已完成五轮实板复测，已从原始日志复算四份报告并核对清单中的 585 个文件。GitHub Actions 使用标准库环境，缺少依赖的测试会跳过。
 
+## v1.0.0-rc.1
+
+From the extracted source directory, run the [quick start](../README.md#quick-start). With Python 3.12 and only the standard library, expect 18 ordered selections, 36 parameter counts and 35 tests discovered. Three tests require optional packages. The board report test starts from the supplied window tables. The pilot uses separate three-cycle records.
+
+在解压后的源码目录按[快速复现](../README_CN.md#快速复现)运行。仅使用 Python 3.12 标准库时，应匹配 18 组选组顺序与 36 个参数量，35 项测试中 32 项通过、3 项因缺少可选依赖跳过。实板报告测试从仓库中的窗口表开始，三轮试验使用单独的历史记录。
+
+| Local check / 本地复核 | Inputs / 额外输入 | Result / 结果 |
+|---|---|---|
+| [Development AP / 开发集精度](study.md) | VisDrone and three ONNX exports | 801 images per model, three prediction counts and 12 AP values matched |
+| [Jetson rerun / 实板复测](jetson-rerun.md) | Original five-cycle archive | 585 digests, 198 windows and 12,721 sensor samples checked |
+
+The local checks reused existing models and device logs. They did not repeat training, official scoring or device execution. For the new export options see [telemetry](animations.md).
+
+本次本地复核使用已有模型和设备日志，未重新训练、执行官方评分或重跑实板。另存负载表和生成离线页面的命令见[遥测说明](animations.md)。
+
 ## What remains open
 
 | Question | Current limit |

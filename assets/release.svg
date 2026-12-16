@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="122" height="22" role="img" aria-label="Release v0.7.0">
-  <title>Release v0.7.0</title>
-  <rect width="122" height="22" rx="4" fill="#102c43"/>
-  <path d="M64 0H118Q122 0 122 4V18Q122 22 118 22H64Z" fill="#245399"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="174" height="22" role="img" aria-label="Pre-release v1.0.0-rc.1">
+  <title>Pre-release v1.0.0-rc.1</title>
+  <rect width="174" height="22" rx="4" fill="#102c43"/>
+  <path d="M86 0H170Q174 0 174 4V18Q174 22 170 22H86Z" fill="#945008"/>
   <g font-family="Arial,sans-serif" font-size="12" text-anchor="middle" fill="white">
-    <text x="32" y="15">Release</text>
-    <text x="93" y="15">v0.7.0</text>
+    <text x="43" y="15">Pre-release</text>
+    <text x="130" y="15">v1.0.0-rc.1</text>
   </g>
 </svg>
