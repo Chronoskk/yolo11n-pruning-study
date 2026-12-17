@@ -2,15 +2,17 @@
 
 **中文** · [English](README.md)　 /　 [快速复现](#快速复现) · [剪枝方法](#剪枝方法) · [检测精度](#检测精度) · [实板测速](#实板测速) · [研究资料](#研究资料)
 
-[![Pre-release v1.0.0-rc.1](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v1.0.0-rc.1) ![Python 3.12，仅依赖标准库](assets/runtime.svg) [候选版测试记录](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml?query=branch%3Av1.0.0-rc.1)
+[![Release v1.0.0](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v1.0.0) ![Python 3.12，仅依赖标准库](assets/runtime.svg) [![Check selection](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
 
 **换一个通道组，小目标检测会更准吗？** 在固定校准子集上，直接缩放、4% 参数预算下，最大秩排序比全局排序高 **0.178 个百分点**，仍低于未剪枝基线。论文另做了十次随机校准，两种校准方式均未显示稳定增益。
 
 **参数变少，Jetson 就会更快吗？** 五轮实板复测中，**8 个候选均未稳定加速**。达标要求是每轮的 GPU 计算耗时中位数都比同轮基线至少低 1%。
 
+**海报数据** · 海报中的基线 P50 为 7.028 ms，见[论文表 VIII](data/timing.csv)。[后续实板复测](docs/jetson-rerun.md)的基线为 7.037 ms。两次实验均在同一轮内比较各模型与基线。
+
 ## 快速复现
 
-**发布候选版** · [验收记录](docs/validation.md) · [相对 v0.7.0 的改动](CHANGELOG.md)。下方命令可离线核对仓库中的实验结果。
+**正式版 v1.0.0** · [验收记录](docs/validation.md) · [相对 v0.7.0 的改动](CHANGELOG.md)。下方命令可离线核对仓库中的实验结果。
 
 在仓库根目录用 Python 3.12 运行。以下命令只需标准库，无需下载权重或数据。
 
@@ -124,3 +126,7 @@ D、L 分别表示直接缩放和等比例补边，数字为预算百分比，G�
 [数据来源](docs/evidence.md) · [验证范围](docs/validation.md) · [实板报告](docs/jetson-rerun.md) · [图表与动画](docs/animations.md) · [更新日志](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md)
 
 本仓库配套论文 *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano*，作者为 Fengyuan Dong 和 Zexing Liu。
+
+## 许可
+
+本项目的原创源代码（含测试、工作流和交互页面模板）按 [GNU Affero 通用公共许可证第 3 版](LICENSE) 或你选择的任何后续版本授权（`AGPL-3.0-or-later`），不提供担保。该授权仅适用于上述代码。论文、实验数据、图表和第三方材料不在此授权范围内。请参阅[第三方说明](THIRD_PARTY_NOTICES.md)。

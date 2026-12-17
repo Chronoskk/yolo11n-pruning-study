@@ -2,15 +2,17 @@
 
 **English** · [中文](README_CN.md)　 /　 [Quick start](#quick-start) · [Pruning](#pruning) · [Accuracy](#accuracy) · [Jetson](#jetson) · [Resources](#resources)
 
-[![Pre-release v1.0.0-rc.1](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v1.0.0-rc.1) ![Python 3.12, standard library only](assets/runtime.svg) [Candidate test runs](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml?query=branch%3Av1.0.0-rc.1)
+[![Release v1.0.0](assets/release.svg)](https://github.com/Chronoskk/yolo11n-pruning-study/releases/tag/v1.0.0) ![Python 3.12, standard library only](assets/runtime.svg) [![Check selection](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/Chronoskk/yolo11n-pruning-study/actions/workflows/replay.yml)
 
 **Does swapping one channel group help small-object detection?** With direct resize and a 4% parameter cap, scale-max beat global ranking by **0.178 percentage points** on one fixed calibration subset. Both trailed the unpruned baseline. Neither transform showed a consistent gain across ten random draws.
 
 **Do fewer parameters make inference faster?** On the Jetson Orin Nano, **none of eight candidates** reduced median GPU compute time by at least 1% against the same-cycle baseline in every one of five builds.
 
+**Poster data** · The poster reports a baseline P50 of 7.028 ms from [Table VIII](data/timing.csv). The [later Jetson rerun](docs/jetson-rerun.md) measured 7.037 ms. Each experiment compares models with its own same-cycle baseline.
+
 ## Quick start
 
-**Release candidate** · [Validation record](docs/validation.md) · [Changes since v0.7.0](CHANGELOG.md). The commands below check the supplied results offline.
+**Version 1.0.0** · [Validation record](docs/validation.md) · [Changes since v0.7.0](CHANGELOG.md). The commands below check the supplied results offline.
 
 Run from the repository root with Python 3.12. These commands work offline with the standard library alone.
 
@@ -124,3 +126,7 @@ Each frame selects one of 198 windows. Across 12,721 samples, window mean GPU lo
 [Evidence](docs/evidence.md) · [Validation](docs/validation.md) · [Board report](docs/jetson-rerun.md) · [Figures and animations](docs/animations.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 This repository accompanies *Evaluating Scale-Conditioned Channel-Group Ranking for YOLO11n Pruning in Aerial Detection on Jetson Orin Nano* by Fengyuan Dong and Zexing Liu.
+
+## License
+
+The original source code in this project, including tests, workflows and interactive page templates, is free software. You may redistribute it and modify it under the [GNU Affero General Public License](LICENSE) as published by the Free Software Foundation, either version 3 or, at your option, any later version (`AGPL-3.0-or-later`). The software is provided without warranty. This grant excludes the paper, research data, figures and third-party materials. See [third-party notices](THIRD_PARTY_NOTICES.md).

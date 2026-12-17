@@ -1,5 +1,13 @@
 # Changelog
 
+## [v1.0.0](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.7.0...v1.0.0)
+
+- Released the Jetson archive checks, read-only telemetry verification and bilingual reproduction guide tested in rc.1.
+- Licensed the original code under AGPL-3.0-or-later and documented third-party materials.
+- Linked the poster to the original timing table and distinguished it from the later five-cycle rerun.
+
+正式版包含候选版的实板归档校验、只读遥测核对和双语复现指南。原创代码采用 AGPL-3.0-or-later。首页分别列出海报所用的论文数据和后续实板复测结果。
+
 ## [v1.0.0-rc.1](https://github.com/Chronoskk/yolo11n-pruning-study/compare/v0.7.0...v1.0.0-rc.1)
 
 - Full Jetson analysis now requires both board snapshots and all five cycle snapshots in the manifest. Missing or changed files stop analysis.

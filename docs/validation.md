@@ -19,7 +19,7 @@ The model and dataset rows describe local checks performed during development. T
 
 本地使用原始数据和权重验证了两种校准变换、36 种选组方案和三个模型的开发集精度。三轮试验来自旧日志。新流程已完成五轮实板复测，已从原始日志复算四份报告并核对清单中的 585 个文件。GitHub Actions 使用标准库环境，缺少依赖的测试会跳过。
 
-## v1.0.0-rc.1
+## v1.0.0
 
 From the extracted source directory, run the [quick start](../README.md#quick-start). With Python 3.12 and only the standard library, expect 18 ordered selections, 36 parameter counts and 35 tests discovered. Three tests require optional packages. The board report test starts from the supplied window tables. The pilot uses separate three-cycle records.
 
